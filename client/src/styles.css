@@ -2002,6 +2002,189 @@ tbody tr:hover {
   display: none;
 }
 
+/* Item navigasi utama */
+
+.mobile-nav-item {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  padding: 6px 2px;
+
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.mobile-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 28px;
+
+  border-radius: 20px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mobile-nav-item.active,
+.mobile-nav-item.open {
+  color: #3f7d3b;
+}
+
+.mobile-nav-item.active .mobile-nav-icon,
+.mobile-nav-item.open .mobile-nav-icon {
+  background: #e8f3e5;
+}
+
+.mobile-nav-item:active .mobile-nav-icon {
+  transform: scale(0.92);
+}
+
+/* Overlay untuk menutup submenu */
+
+.mobile-nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  border: none;
+  background: transparent;
+}
+
+/* Balon submenu laporan */
+
+.mobile-report-popup {
+  position: absolute;
+
+  bottom: calc(100% + 12px);
+  right: 8%;
+
+  width: 230px;
+  max-width: calc(100vw - 32px);
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 8px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+  animation: report-popup-in 0.2s ease-out;
+}
+
+/* Panah kecil di bawah balon */
+
+.mobile-report-popup::after {
+  content: '';
+
+  position: absolute;
+  bottom: -7px;
+  right: 28px;
+
+  width: 12px;
+  height: 12px;
+
+  background: #ffffff;
+
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+
+  transform: rotate(45deg);
+}
+
+/* Item submenu */
+
+.mobile-report-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 12px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #4b5563;
+
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.mobile-report-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.mobile-report-item.active {
+  background: #f0f7ed;
+  color: #3f7d3b;
+}
+
+.mobile-report-item.active .mobile-report-icon {
+  background: #dcefd6;
+  color: #3f7d3b;
+}
+
+.mobile-report-item:active {
+  background: #e8f3e5;
+}
+
+
+/* Animasi */
+
+@keyframes report-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Tablet Breakpoint (640px - 1023px): Drawer Sidebar */
 @media (max-width: 1023px) {
   .collapse-btn {
@@ -2089,6 +2272,194 @@ tbody tr:hover {
   .detail-layout {
     grid-template-columns: 1fr;
   }
+
+  /* ======================================
+   REKAP LAPORAN PERAWATAN
+====================================== */
+
+.report-recap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.report-recap-section {
+  min-width: 0;
+  width: 100%;
+}
+
+.recap-desktop {
+  min-width: 0;
+  width: 100%;
+}
+
+.recap-desktop .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.recap-desktop table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.recap-mobile-list {
+  display: none;
+}
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 768px) {
+  .report-recap-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .report-recap-section {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .recap-desktop {
+    display: none;
+  }
+
+  .recap-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .recap-mobile-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 14px;
+
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 13px;
+  }
+
+  .recap-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .recap-activity {
+    font-size: 11px;
+    color: #8b948d;
+    white-space: nowrap;
+  }
+
+  .recap-location-name {
+    font-size: 14px;
+    color: var(--text-primary, #27352b);
+  }
+
+  .recap-card-costs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .recap-card-costs > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .recap-card-costs span {
+    font-size: 11px;
+    color: #89928b;
+  }
+
+  .recap-card-costs b {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary, #37443a);
+    overflow-wrap: anywhere;
+  }
+
+  .recap-card-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-top: 14px;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--border, #e5e7eb);
+  }
+
+  .recap-card-total span {
+    font-size: 12px;
+    color: #7b857e;
+  }
+
+  .recap-card-total strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary, #3f7d3b);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Mencegah konten laporan memperlebar halaman */
+@media (max-width: 768px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .main-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-bottom: 110px;
+  }
+
+  .report-recap-grid,
+  .stats-grid,
+  .filter-panel,
+  .table-panel {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Navbar tetap di viewport */
+  .mobile-bottom-nav {
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 9999;
+  }
+}
 
   .filter-panel {
     align-items: stretch;
@@ -2334,4 +2705,34 @@ tbody tr:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+/* =================================
+   MOBILE NAVBAR RESPONSIVE FIX
+================================= */
+
+/* Desktop: sembunyikan bottom navbar */
+@media screen and (min-width: 1024px) {
+  body .mobile-bottom-nav {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Tablet dan mobile: tampilkan bottom navbar */
+@media screen and (max-width: 1023px) {
+  body .mobile-bottom-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    visibility: visible !important;
+    pointer-events: auto !important;
+
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+  }
+}
+
 }

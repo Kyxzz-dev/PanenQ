@@ -120,93 +120,189 @@ export default function MaintenanceReportPage({
         />
       </div>
 
-      <div className="report-recap-grid">
-        <div>
-          <div className="section-title">
-            <div>
-              <h3>Rekap berdasarkan jenis perawatan</h3>
-              <p>Distribusi aktivitas dan biaya per jenis.</p>
-            </div>
-          </div>
-          <div className="panel table-panel">
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>JENIS PERAWATAN</th>
-                    <th>AKTIVITAS</th>
-                    <th>BIAYA BAHAN</th>
-                    <th>TENAGA KERJA</th>
-                    <th>TOTAL BIAYA</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {byType.map((row) => {
-                    const meta = MAINTENANCE_TYPE_META[row.maintenanceType] || {};
-                    return (
-                      <tr key={row.maintenanceType}>
-                        <td>
-                          <span className={`type-badge ${meta.badgeClass || ''}`}>
-                            {maintenanceTypeLabel(row.maintenanceType)}
-                          </span>
-                        </td>
-                        <td>{formatNumber(row.totalActivities)}</td>
-                        <td>{formatCurrency(row.totalMaterialCost)}</td>
-                        <td>{formatCurrency(row.totalLaborCost)}</td>
-                        <td>
-                          <b>{formatCurrency(row.totalCost)}</b>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+     <div className="report-recap-grid">
 
-        <div>
-          <div className="section-title">
-            <div>
-              <h3>Rekap berdasarkan blok kebun</h3>
-              <p>Perbandingan aktivitas dan biaya per blok.</p>
+  {/* REKAP JENIS PERAWATAN */}
+  <div className="report-recap-section">
+    <div className="section-title">
+      <div>
+        <h3>Rekap berdasarkan jenis perawatan</h3>
+        <p>Distribusi aktivitas dan biaya per jenis.</p>
+      </div>
+    </div>
+
+    {/* Desktop */}
+    <div className="panel table-panel recap-desktop">
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>JENIS PERAWATAN</th>
+              <th>AKTIVITAS</th>
+              <th>BIAYA BAHAN</th>
+              <th>TENAGA KERJA</th>
+              <th>TOTAL BIAYA</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byType.map((row) => {
+              const meta =
+                MAINTENANCE_TYPE_META[row.maintenanceType] || {};
+
+              return (
+                <tr key={row.maintenanceType}>
+                  <td>
+                    <span className={`type-badge ${meta.badgeClass || ''}`}>
+                      {maintenanceTypeLabel(row.maintenanceType)}
+                    </span>
+                  </td>
+                  <td>{formatNumber(row.totalActivities)}</td>
+                  <td>{formatCurrency(row.totalMaterialCost)}</td>
+                  <td>{formatCurrency(row.totalLaborCost)}</td>
+                  <td>
+                    <b>{formatCurrency(row.totalCost)}</b>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+
+        {!byType.length && (
+          <div className="empty-state">
+            Belum ada data pada periode ini.
+          </div>
+        )}
+      </div>
+    </div>
+
+    {/* Mobile */}
+    <div className="recap-mobile-list">
+      {byType.map((row) => {
+        const meta =
+          MAINTENANCE_TYPE_META[row.maintenanceType] || {};
+
+        return (
+          <div className="recap-mobile-card" key={row.maintenanceType}>
+            <div className="recap-card-heading">
+              <span className={`type-badge ${meta.badgeClass || ''}`}>
+                {maintenanceTypeLabel(row.maintenanceType)}
+              </span>
+              <span className="recap-activity">
+                {formatNumber(row.totalActivities)} aktivitas
+              </span>
+            </div>
+
+            <div className="recap-card-costs">
+              <div>
+                <span>Biaya bahan</span>
+                <b>{formatCurrency(row.totalMaterialCost)}</b>
+              </div>
+              <div>
+                <span>Tenaga kerja</span>
+                <b>{formatCurrency(row.totalLaborCost)}</b>
+              </div>
+            </div>
+
+            <div className="recap-card-total">
+              <span>Total biaya</span>
+              <strong>{formatCurrency(row.totalCost)}</strong>
             </div>
           </div>
-          <div className="panel table-panel">
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>BLOK KEBUN</th>
-                    <th>AKTIVITAS</th>
-                    <th>BIAYA BAHAN</th>
-                    <th>TENAGA KERJA</th>
-                    <th>TOTAL BIAYA</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {byLocation.map((row) => (
-                    <tr key={row.id}>
-                      <td>
-                        <b>{row.name}</b>
-                      </td>
-                      <td>{formatNumber(row.totalActivities)}</td>
-                      <td>{formatCurrency(row.totalMaterialCost)}</td>
-                      <td>{formatCurrency(row.totalLaborCost)}</td>
-                      <td>
-                        <b>{formatCurrency(row.totalCost)}</b>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {!byLocation.length && (
-                <div className="empty-state">Belum ada data pada periode ini.</div>
-              )}
+        );
+      })}
+
+      {!byType.length && (
+        <div className="empty-state">
+          Belum ada data pada periode ini.
+        </div>
+      )}
+    </div>
+  </div>
+
+  {/* REKAP BLOK KEBUN */}
+  <div className="report-recap-section">
+    <div className="section-title">
+      <div>
+        <h3>Rekap berdasarkan blok kebun</h3>
+        <p>Perbandingan aktivitas dan biaya per blok.</p>
+      </div>
+    </div>
+
+    {/* Desktop */}
+    <div className="panel table-panel recap-desktop">
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>BLOK KEBUN</th>
+              <th>AKTIVITAS</th>
+              <th>BIAYA BAHAN</th>
+              <th>TENAGA KERJA</th>
+              <th>TOTAL BIAYA</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byLocation.map((row) => (
+              <tr key={row.id}>
+                <td><b>{row.name}</b></td>
+                <td>{formatNumber(row.totalActivities)}</td>
+                <td>{formatCurrency(row.totalMaterialCost)}</td>
+                <td>{formatCurrency(row.totalLaborCost)}</td>
+                <td><b>{formatCurrency(row.totalCost)}</b></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        {!byLocation.length && (
+          <div className="empty-state">
+            Belum ada data pada periode ini.
+          </div>
+        )}
+      </div>
+    </div>
+
+    {/* Mobile */}
+    <div className="recap-mobile-list">
+      {byLocation.map((row) => (
+        <div className="recap-mobile-card" key={row.id}>
+          <div className="recap-card-heading">
+            <strong className="recap-location-name">
+              {row.name}
+            </strong>
+            <span className="recap-activity">
+              {formatNumber(row.totalActivities)} aktivitas
+            </span>
+          </div>
+
+          <div className="recap-card-costs">
+            <div>
+              <span>Biaya bahan</span>
+              <b>{formatCurrency(row.totalMaterialCost)}</b>
             </div>
+            <div>
+              <span>Tenaga kerja</span>
+              <b>{formatCurrency(row.totalLaborCost)}</b>
+            </div>
+          </div>
+
+          <div className="recap-card-total">
+            <span>Total biaya</span>
+            <strong>{formatCurrency(row.totalCost)}</strong>
           </div>
         </div>
-      </div>
+      ))}
+
+      {!byLocation.length && (
+        <div className="empty-state">
+          Belum ada data pada periode ini.
+        </div>
+      )}
+    </div>
+  </div>
+
+</div>
 
       <div className="section-title table-section-heading">
         <div>
