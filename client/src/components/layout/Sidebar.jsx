@@ -87,7 +87,7 @@ export default function Sidebar({
         <div className="sidebar-bottom">
           <div className={`status-dot ${isOnline ? '' : 'offline'}`} />
           <span className="status-text">
-            {isOnline ? 'Database lokal aktif' : 'Koneksi API terputus'}
+            {isOnline ? 'Database Aktif' : 'Koneksi API terputus'}
           </span>
           <span className="version">v1.1</span>
         </div>

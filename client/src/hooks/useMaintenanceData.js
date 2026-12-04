@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api } from '../services/api.js';
+import { maintenanceService } from '../services/maintenanceService.js';
 import { today } from '../utils/formatters.js';
 
 const initialFilters = {
@@ -23,37 +23,45 @@ export default function useMaintenanceData() {
   const [records, setRecords] = useState([]);
   const [filters, setFilters] = useState(initialFilters);
   const [report, setReport] = useState(null);
+
   const [reportFilters, setReportFilters] = useState({
     ...initialMonthRange,
     locationId: '',
     maintenanceType: '',
   });
+
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
+  // Mengambil ringkasan perawatan
   const loadSummary = useCallback(async () => {
-    const params = Object.fromEntries(Object.entries(summaryRange).filter(([, v]) => v));
-    const query = new URLSearchParams(params);
-    setSummary(await api.get(`/maintenance-records/summary${query.size ? `?${query}` : ''}`));
+    const data = await maintenanceService.getSummary(summaryRange);
+    setSummary(data);
   }, [summaryRange]);
 
+  // Mengambil daftar catatan perawatan
   const loadRecords = useCallback(async () => {
-    const params = Object.fromEntries(Object.entries(filters).filter(([, v]) => v));
-    const query = new URLSearchParams(params);
-    setRecords(await api.get(`/maintenance-records${query.size ? `?${query}` : ''}`));
+    const data = await maintenanceService.getAll(filters);
+    setRecords(data);
   }, [filters]);
 
+  // Mengambil laporan perawatan
   const loadReport = useCallback(async () => {
-    const params = Object.fromEntries(Object.entries(reportFilters).filter(([, v]) => v));
-    const query = new URLSearchParams(params);
-    setReport(await api.get(`/reports/maintenance${query.size ? `?${query}` : ''}`));
+    const data = await maintenanceService.getReport(reportFilters);
+    setReport(data);
   }, [reportFilters]);
 
+  // Memperbarui seluruh data perawatan
   const refreshMaintenance = useCallback(async () => {
     setBusy(true);
     setError('');
+
     try {
-      await Promise.all([loadSummary(), loadRecords(), loadReport()]);
+      await Promise.all([
+        loadSummary(),
+        loadRecords(),
+        loadReport(),
+      ]);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -61,14 +69,17 @@ export default function useMaintenanceData() {
     }
   }, [loadSummary, loadRecords, loadReport]);
 
+  // Memuat ringkasan ketika rentang tanggal berubah
   useEffect(() => {
     loadSummary().catch((e) => setError(e.message));
   }, [loadSummary]);
 
+  // Memuat daftar ketika filter berubah
   useEffect(() => {
     loadRecords().catch((e) => setError(e.message));
   }, [loadRecords]);
 
+  // Memuat laporan ketika filter laporan berubah
   useEffect(() => {
     loadReport().catch((e) => setError(e.message));
   }, [loadReport]);
@@ -77,15 +88,19 @@ export default function useMaintenanceData() {
     summary,
     summaryRange,
     setSummaryRange,
+
     records,
     filters,
     setFilters,
+
     report,
     reportFilters,
     setReportFilters,
+
     busy,
     error,
     setError,
+
     refreshMaintenance,
   };
 }

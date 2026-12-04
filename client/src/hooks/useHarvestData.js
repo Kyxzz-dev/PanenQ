@@ -1,8 +1,16 @@
+
 import { useCallback, useEffect, useState } from 'react';
-import { api } from '../services/api.js';
+import { harvestService } from '../services/harvestService.js';
+import { locationService } from '../services/locationService.js';
+import { harvesterService } from '../services/harvesterService.js';
 import { today } from '../utils/formatters.js';
 
-const initialFilters = { startDate: '', endDate: '', locationId: '', harvesterId: '' };
+const initialFilters = {
+  startDate: '',
+  endDate: '',
+  locationId: '',
+  harvesterId: '',
+};
 
 export default function useHarvestData() {
   const [dashboard, setDashboard] = useState(null);
@@ -10,40 +18,58 @@ export default function useHarvestData() {
   const [locations, setLocations] = useState([]);
   const [harvesters, setHarvesters] = useState([]);
   const [report, setReport] = useState(null);
+
   const [filters, setFilters] = useState(initialFilters);
+
   const [reportRange, setReportRange] = useState({
     startDate: `${today.slice(0, 7)}-01`,
     endDate: today,
   });
+
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
+  // Mengambil data master lokasi dan pemanen
   const loadMasters = useCallback(async () => {
-    const [loc, harv] = await Promise.all([api.get('/locations'), api.get('/harvesters')]);
+    const [loc, harv] = await Promise.all([
+      locationService.getAll(),
+      harvesterService.getAll(),
+    ]);
+
     setLocations(loc);
     setHarvesters(harv);
   }, []);
 
+  // Mengambil catatan panen
   const loadRecords = useCallback(async () => {
-    const params = Object.fromEntries(Object.entries(filters).filter(([, v]) => v));
-    const query = new URLSearchParams(params);
-    setRecords(await api.get(`/harvest-records${query.size ? `?${query}` : ''}`));
+    const data = await harvestService.getAll(filters);
+    setRecords(data);
   }, [filters]);
 
+  // Mengambil ringkasan dashboard
   const loadDashboard = useCallback(async () => {
-    setDashboard(await api.get('/dashboard/summary'));
+    const data = await harvestService.getDashboardSummary();
+    setDashboard(data);
   }, []);
 
+  // Mengambil laporan panen
   const loadReport = useCallback(async () => {
-    const query = new URLSearchParams(reportRange);
-    setReport(await api.get(`/reports/summary?${query}`));
+    const data = await harvestService.getReport(reportRange);
+    setReport(data);
   }, [reportRange]);
 
+  // Memperbarui seluruh data panen
   const refresh = useCallback(async () => {
     setBusy(true);
     setError('');
+
     try {
-      await Promise.all([loadMasters(), loadRecords(), loadDashboard(), loadReport()]);
+      await Promise.all([
+        loadMasters(),
+        loadRecords(),
+        loadDashboard(),
+        loadReport(),
+      ]);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -51,18 +77,22 @@ export default function useHarvestData() {
     }
   }, [loadMasters, loadRecords, loadDashboard, loadReport]);
 
+  // Memuat data master
   useEffect(() => {
     loadMasters().catch((e) => setError(e.message));
   }, [loadMasters]);
 
+  // Memuat dashboard
   useEffect(() => {
     loadDashboard().catch((e) => setError(e.message));
   }, [loadDashboard]);
 
+  // Memuat daftar panen ketika filter berubah
   useEffect(() => {
     loadRecords().catch((e) => setError(e.message));
   }, [loadRecords]);
 
+  // Memuat laporan ketika rentang tanggal berubah
   useEffect(() => {
     loadReport().catch((e) => setError(e.message));
   }, [loadReport]);

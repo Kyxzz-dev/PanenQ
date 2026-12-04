@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model locations {
+  id                  Int                   @id @default(autoincrement())
+  name                String                @unique
+  description         String?
+  created_at          String                @default(dbgenerated("CURRENT_TIMESTAMP"))
+  geojson             String?
+  harvest_records     harvest_records[]
+  maintenance_records maintenance_records[]
+
+  @@map("locations")
+}
+
+model harvesters {
+  id                  Int                   @id @default(autoincrement())
+  name                String
+  employee_code       String?               @unique
+  is_active           Int                   @default(1)
+  created_at          String                @default(dbgenerated("CURRENT_TIMESTAMP"))
+  harvest_records     harvest_records[]
+  maintenance_records maintenance_records[]
+
+  @@map("harvesters")
+}
+
+model harvest_records {
+  id              Int         @id @default(autoincrement())
+  harvest_date    String
+  location_id     Int
+  harvester_id    Int?
+  bunch_count     Int
+  total_weight_kg Float?      @db.Real
+  notes           String?
+  created_at      String      @default(dbgenerated("CURRENT_TIMESTAMP"))
+  updated_at      DateTime    @default(now()) @db.Timestamptz(6)
+  price_per_kg    Decimal?    @default(0) @db.Decimal(12, 2)
+  total_price     Decimal?    @default(0) @db.Decimal(14, 2)
+  harvester       harvesters? @relation(fields: [harvester_id], references: [id])
+  location        locations   @relation(fields: [location_id], references: [id])
+
+  @@index([harvest_date], map: "idx_harvest_date")
+  @@index([location_id], map: "idx_harvest_location")
+  @@index([harvester_id], map: "idx_harvest_harvester")
+  @@map("harvest_records")
+}
+
+model maintenance_records {
+  id                BigInt      @id @default(autoincrement())
+  location_id       Int
+  harvester_id      Int?
+  maintenance_type  String
+  maintenance_date  DateTime    @db.Date
+  material_category String?
+  material_name     String?
+  work_type         String?
+  dosage            Float?      @db.Real
+  dosage_unit       String?
+  quantity          Float?      @db.Real
+  quantity_unit     String?
+  area              Float?      @db.Real
+  area_unit         String?
+  tree_count        Int?
+  material_cost     Float       @default(0) @db.Real
+  labor_cost        Float       @default(0) @db.Real
+  notes             String?
+  created_at        DateTime    @default(now()) @db.Timestamptz(6)
+  harvester         harvesters? @relation(fields: [harvester_id], references: [id])
+  location          locations   @relation(fields: [location_id], references: [id])
+
+  @@index([maintenance_date], map: "idx_maintenance_date")
+  @@index([location_id], map: "idx_maintenance_location")
+  @@index([maintenance_type], map: "idx_maintenance_type")
+  @@map("maintenance_records")
+}

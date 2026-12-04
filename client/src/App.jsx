@@ -17,7 +17,9 @@ import MasterModal from './components/masters/MasterModal.jsx';
 import useHarvestData from './hooks/useHarvestData.js';
 import useMaintenanceData from './hooks/useMaintenanceData.js';
 import useTheme from './hooks/useTheme.js';
-import { api } from './services/api.js';
+import { harvestService } from './services/harvestService.js';
+import { maintenanceService } from './services/maintenanceService.js';
+import { masterService } from './services/masterService.js';
 
 export default function App() {
   const [page, setPage] = useState('dashboard');
@@ -115,107 +117,135 @@ export default function App() {
     setMobileOpen(false);
   };
 
-  async function saveRecord(payload) {
-    try {
-      if (recordModal?.id) {
-        await api.put(`/harvest-records/${recordModal.id}`, payload);
-      } else {
-        await api.post('/harvest-records', payload);
-      }
-      setRecordModal(null);
-      notify('Catatan panen berhasil disimpan.');
-      await refreshHarvest();
-    } catch (e) {
-      notify(e.message);
+ async function saveRecord(payload) {
+  try {
+    if (recordModal?.id) {
+      await harvestService.update(recordModal.id, payload);
+    } else {
+      await harvestService.create(payload);
     }
-  }
 
-  async function deleteRecord(id) {
-    if (!window.confirm('Hapus catatan panen ini?')) return;
-    try {
-      await api.delete(`/harvest-records/${id}`);
-      notify('Catatan berhasil dihapus.');
-      await refreshHarvest();
-    } catch (e) {
-      notify(e.message);
-    }
+    setRecordModal(null);
+    notify('Catatan panen berhasil disimpan.');
+    await refreshHarvest();
+  } catch (e) {
+    notify(e.message);
   }
+}
 
-  async function saveMaintenance(payload, id) {
-    try {
-      const response = id
-        ? await api.put(`/maintenance-records/${id}`, payload)
-        : await api.post('/maintenance-records', payload);
-      notify(response.message || 'Catatan perawatan berhasil disimpan.');
-      setEditingMaintenance(null);
-      if (response.data) {
-        setDetailMaintenance(response.data);
-      }
-      await refreshMaintenance();
-      setPage(response.data ? 'maintenance-detail' : 'maintenance-records');
-      return true;
-    } catch (e) {
-      notify(e.message);
-      return false;
-    }
-  }
+ async function deleteRecord(id) {
+  if (!window.confirm('Hapus catatan panen ini?')) return;
 
-  async function deleteMaintenance(id) {
-    if (!window.confirm('Hapus catatan perawatan ini?')) return;
-    try {
-      const response = await api.delete(`/maintenance-records/${id}`);
-      notify(response.message || 'Catatan perawatan berhasil dihapus.');
-      if (detailMaintenance?.id === id) {
-        setDetailMaintenance(null);
-        setPage('maintenance-records');
-      }
-      await refreshMaintenance();
-    } catch (e) {
-      notify(e.message);
-    }
+  try {
+    await harvestService.delete(id);
+    notify('Catatan berhasil dihapus.');
+    await refreshHarvest();
+  } catch (e) {
+    notify(e.message);
   }
+}
+
+ async function saveMaintenance(payload, id) {
+  try {
+    const response = id
+      ? await maintenanceService.update(id, payload)
+      : await maintenanceService.create(payload);
+
+    notify(response.message || 'Catatan perawatan berhasil disimpan.');
+
+    setEditingMaintenance(null);
+
+    if (response.data) {
+      setDetailMaintenance(response.data);
+    }
+
+    await refreshMaintenance();
+
+    setPage(response.data ? 'maintenance-detail' : 'maintenance-records');
+
+    return true;
+  } catch (e) {
+    notify(e.message);
+    return false;
+  }
+}
+
+async function deleteMaintenance(id) {
+  if (!window.confirm('Hapus catatan perawatan ini?')) return;
+
+  try {
+    const response = await maintenanceService.delete(id);
+
+    notify(response.message || 'Catatan perawatan berhasil dihapus.');
+
+    if (detailMaintenance?.id === id) {
+      setDetailMaintenance(null);
+      setPage('maintenance-records');
+    }
+
+    await refreshMaintenance();
+  } catch (e) {
+    notify(e.message);
+  }
+}
 
   async function saveMaster(payload) {
-    const { type, id, geojson, ...body } = payload;
-    const endpoint = type === 'location' ? '/locations' : '/harvesters';
-    try {
-      let savedId = id;
+  const { type, id, geojson, ...body } = payload;
+
+  try {
+    let savedId = id;
+
+    if (type === 'location') {
       if (id) {
-        await api.put(`${endpoint}/${id}`, body);
+        await masterService.updateLocation(id, body);
       } else {
-        const created = await api.post(endpoint, body);
+        const created = await masterService.createLocation(body);
         savedId = created?.id;
       }
 
-      if (type === 'location' && geojson !== undefined && savedId) {
+      if (geojson !== undefined && savedId) {
         if (geojson === null) {
-          await api.delete(`/locations/${savedId}/geojson`).catch((e) => {
-            if (!/belum memiliki|tidak ditemukan/i.test(e.message)) throw e;
+          await masterService.deleteLocationGeojson(savedId).catch((e) => {
+            if (!/belum memiliki|tidak ditemukan/i.test(e.message)) {
+              throw e;
+            }
           });
         } else {
-          await api.put(`/locations/${savedId}/geojson`, { geojson });
+          await masterService.saveLocationGeojson(savedId, { geojson });
         }
       }
-
-      setMasterModal(null);
-      notify('Data berhasil disimpan.');
-      await refreshAll();
-    } catch (e) {
-      notify(e.message);
+    } else {
+      if (id) {
+        await masterService.updateHarvester(id, body);
+      } else {
+        await masterService.createHarvester(body);
+      }
     }
-  }
 
-  async function deleteMaster(type, id) {
-    if (!window.confirm('Yakin ingin menghapus data ini?')) return;
-    const endpoint = type === 'location' ? '/locations' : '/harvesters';
-    try {
-      await api.delete(`${endpoint}/${id}`);
-      notify('Data berhasil dihapus.');
-      await refreshAll();
-    } catch (e) {
-      notify(e.message);
-    }
+    setMasterModal(null);
+    notify('Data berhasil disimpan.');
+    await refreshAll();
+  } catch (e) {
+    notify(e.message);
   }
+}
+
+ async function deleteMaster(type, id) {
+  if (!window.confirm('Yakin ingin menghapus data ini?')) return;
+
+  try {
+    if (type === 'location') {
+      await masterService.deleteLocation(id);
+    } else {
+      await masterService.deleteHarvester(id);
+    }
+
+    notify('Data berhasil dihapus.');
+    await refreshAll();
+  } catch (e) {
+    notify(e.message);
+  }
+}
 
   return (
     <div className={`app-shell ${sidebarCollapsed ? 'is-collapsed' : ''}`}>
