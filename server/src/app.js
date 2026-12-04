@@ -115,29 +115,34 @@ app.use((error, _req, res, _next) => {
 // SERVER
 // =====================================================
 
-const server = app.listen(port, '0.0.0.0', () => {
-  console.log(`Panen API berjalan di http://localhost:${port}`);
-  console.log('Database: PostgreSQL (Supabase)');
-});
+
+export default app;
 
 // =====================================================
-// GRACEFUL SHUTDOWN
+// LOCAL DEVELOPMENT
 // =====================================================
 
-async function shutdown(signal) {
-  console.log(`${signal} diterima. Menutup server...`);
-
-  server.close(async () => {
-    try {
-      await db.$disconnect();
-      console.log('Koneksi database berhasil ditutup.');
-      process.exit(0);
-    } catch (error) {
-      console.error('Gagal menutup koneksi database:', error);
-      process.exit(1);
-    }
+if (!process.env.VERCEL) {
+  const server = app.listen(port, '0.0.0.0', () => {
+    console.log(`Panen API berjalan di http://localhost:${port}`);
+    console.log('Database: PostgreSQL (Supabase)');
   });
-}
 
-process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
+  async function shutdown(signal) {
+    console.log(`${signal} diterima. Menutup server...`);
+
+    server.close(async () => {
+      try {
+        await db.$disconnect();
+        console.log('Koneksi database berhasil ditutup.');
+        process.exit(0);
+      } catch (error) {
+        console.error('Gagal menutup koneksi database:', error);
+        process.exit(1);
+      }
+    });
+  }
+
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+}
