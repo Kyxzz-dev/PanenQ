@@ -1,4 +1,4 @@
-import { useState } from 'react';
+// import { useState } from 'react';
 import Sidebar from './components/layout/Sidebar.jsx';
 import Topbar from './components/layout/Topbar.jsx';
 import MobileNavbar from './components/layout/MobileNavbar.jsx';
@@ -20,6 +20,9 @@ import useTheme from './hooks/useTheme.js';
 import { harvestService } from './services/harvestService.js';
 import { maintenanceService } from './services/maintenanceService.js';
 import { masterService } from './services/masterService.js';
+import { useEffect, useState } from 'react';
+import LoginPage from './pages/LoginPage.jsx';
+import { supabase } from './lib/supabase.js';
 
 export default function App() {
   const [page, setPage] = useState('dashboard');
@@ -32,6 +35,8 @@ export default function App() {
   const [detailLocation, setDetailLocation] = useState(null);
   const [toast, setToast] = useState('');
   const { theme, toggleTheme } = useTheme();
+  const [authLoading, setAuthLoading] = useState(true);
+  const [user, setUser] = useState(null);
 
   const {
     dashboard,
@@ -48,7 +53,34 @@ export default function App() {
     setError: setHarvestError,
     refresh: refreshHarvest,
   } = useHarvestData();
+ useEffect(() => {
+  let mounted = true;
 
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (!mounted) return;
+
+    if (error) {
+      console.error('Gagal memeriksa session:', error);
+    }
+
+    setUser(data?.session?.user ?? null);
+    setAuthLoading(false);
+  });
+
+  const {
+    data: { subscription },
+  } = supabase.auth.onAuthStateChange((_event, session) => {
+    if (!mounted) return;
+
+    setUser(session?.user ?? null);
+    setAuthLoading(false);
+  });
+
+  return () => {
+    mounted = false;
+    subscription.unsubscribe();
+  };
+}, []);
   const {
     summary: maintenanceSummary,
     summaryRange: maintenanceSummaryRange,
@@ -246,7 +278,17 @@ async function deleteMaintenance(id) {
     notify(e.message);
   }
 }
+ if (authLoading) {
+  return (
+    <div className="login-page">
+      <p>Memeriksa sesi login...</p>
+    </div>
+  );
+}
 
+if (!user) {
+  return <LoginPage />;
+}
   return (
     <div className={`app-shell ${sidebarCollapsed ? 'is-collapsed' : ''}`}>
       <Sidebar
