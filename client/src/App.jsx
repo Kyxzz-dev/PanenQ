@@ -446,7 +446,7 @@ if (!user) {
 
         <div className="profile-info-item">
           <span>Versi Rilis:</span>
-          <b>v1.1 (Botanical Modern)</b>
+          <b>v1 Smart Plantation</b>
         </div>
       </div>
     </div>
