@@ -99,7 +99,19 @@ export default function App() {
 
   const busy = harvestBusy || maintenanceBusy;
   const error = harvestError || maintenanceError;
+// Data pengguna dari Supabase Authentication
+const userName =
+  user?.user_metadata?.full_name ||
+  user?.user_metadata?.name ||
+  user?.email?.split('@')[0] ||
+  'Pengguna';
 
+const userEmail = user?.email || '-';
+
+const userInitial = userName
+  .trim()
+  .charAt(0)
+  .toUpperCase() || 'U';
   const notify = (message) => {
     setToast(message);
     window.setTimeout(() => setToast(''), 2800);
@@ -386,44 +398,62 @@ if (!user) {
               />
             )}
 
-            {page === 'profile' && (
-              <div className="panel profile-panel">
-                <div className="page-heading">
-                  <div>
-                    <span className="eyebrow">PENGATURAN AKUN</span>
-                    <h2>Profil Pengguna</h2>
-                    <p className="page-desc">Informasi akun lokal dan status aplikasi.</p>
-                  </div>
-                </div>
-                <div className="profile-card" style={{ maxWidth: 520, marginTop: 20 }}>
-                  <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 20 }}>
-                    <div className="avatar" style={{ width: 56, height: 56, fontSize: 20 }}>A</div>
-                    <div>
-                      <h3 style={{ margin: '0 0 4px', fontSize: 18 }}>Administrator Kebun</h3>
-                      <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 13 }}>admin@panenku.local</p>
-                    </div>
-                  </div>
-                  <div style={{ display: 'grid', gap: 10, fontSize: 13, borderTop: '1px solid var(--border)', paddingTop: 16 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: 'var(--text-secondary)' }}>Status Akun:</span>
-                      <b>Aktif (Lokal / Standalone)</b>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: 'var(--text-secondary)' }}>Tema Tampilan:</span>
-                      <b>{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</b>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: 'var(--text-secondary)' }}>Koneksi API:</span>
-                      <b>{error ? 'Terputus' : 'Tersambung (Port 4000)'}</b>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: 'var(--text-secondary)' }}>Versi Rilis:</span>
-                      <b>v1.1 (Botanical Modern)</b>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
+            
+
+{page === 'profile' && (
+  <div className="panel profile-panel">
+    <div className="page-heading">
+      <div>
+        <span className="eyebrow">PENGATURAN AKUN</span>
+        <h2>Profil Pengguna</h2>
+        <p className="page-desc">
+          Informasi akun dan status aplikasi.
+        </p>
+      </div>
+    </div>
+
+    <div className="profile-card">
+      <div className="profile-card-header">
+        <div className="profile-avatar">
+          {userInitial}
+        </div>
+
+        <div className="profile-user-info">
+          <h3>{userName}</h3>
+          <p>{userEmail}</p>
+        </div>
+      </div>
+
+      <div className="profile-info-list">
+        <div className="profile-info-item">
+          <span>Status Akun:</span>
+          <b>{user ? 'Aktif' : 'Tidak Aktif'}</b>
+        </div>
+
+        <div className="profile-info-item">
+          <span>Tema Tampilan:</span>
+          <b>
+            {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
+          </b>
+        </div>
+
+        <div className="profile-info-item">
+          <span>Koneksi API:</span>
+          <b className={error ? 'status-offline' : 'status-online'}>
+            {error ? 'Terputus' : 'Tersambung'}
+          </b>
+        </div>
+
+        <div className="profile-info-item">
+          <span>Versi Rilis:</span>
+          <b>v1.1 (Botanical Modern)</b>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+
 
             {page === 'maintenance-dashboard' && (
               <MaintenanceDashboardPage
