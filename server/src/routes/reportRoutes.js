@@ -225,6 +225,7 @@ router.get('/dashboard/summary', async (_req, res) => {
         _sum: {
           bunch_count: true,
           total_weight_kg: true,
+          total_price: true,
         },
         _count: {
           _all: true,
@@ -235,6 +236,7 @@ router.get('/dashboard/summary', async (_req, res) => {
         _sum: {
           bunch_count: true,
           total_weight_kg: true,
+          total_price: true,
         },
         _count: {
           _all: true,
@@ -261,6 +263,7 @@ router.get('/dashboard/summary', async (_req, res) => {
     const formatTotals = (result) => ({
       total_bunches: toNumber(result._sum.bunch_count),
       total_weight_kg: toNumber(result._sum.total_weight_kg),
+      total_price: toNumber(result._sum.total_price),
       total_records: result._count._all,
     });
 
@@ -268,14 +271,29 @@ router.get('/dashboard/summary', async (_req, res) => {
       today: formatTotals(todayTotals),
       allTime: formatTotals(allTime),
 
-      recent: recent.map((row) => ({
-        id: Number(row.id),
-        harvest_date: row.harvest_date,
-        bunch_count: row.bunch_count,
-        total_weight_kg: row.total_weight_kg,
-        location_name: row.location?.name ?? null,
-        harvester_name: row.harvester?.name ?? null,
-      })),
+     recent: recent.map((row) => ({
+  id: Number(row.id),
+  harvest_date: row.harvest_date,
+  bunch_count: row.bunch_count,
+
+  total_weight_kg:
+    row.total_weight_kg == null
+      ? null
+      : Number(row.total_weight_kg),
+
+  price_per_kg:
+    row.price_per_kg == null
+      ? null
+      : Number(row.price_per_kg),
+
+  total_price:
+    row.total_price == null
+      ? null
+      : Number(row.total_price),
+
+  location_name: row.location?.name ?? null,
+  harvester_name: row.harvester?.name ?? null,
+})),
     });
   } catch (error) {
     handleError(res, error);
@@ -316,6 +334,7 @@ router.get('/reports/summary', async (req, res) => {
         _sum: {
           bunch_count: true,
           total_weight_kg: true,
+          total_price: true,
         },
         _count: {
           _all: true,

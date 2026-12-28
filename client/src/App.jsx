@@ -14,6 +14,7 @@ import MaintenanceReportPage from './pages/MaintenanceReportPage.jsx';
 import LocationDetailPage from './pages/LocationDetailPage.jsx';
 import RecordModal from './components/records/RecordModal.jsx';
 import MasterModal from './components/masters/MasterModal.jsx';
+import IspoDocumentsPage from './pages/IspoDocumentsPage.jsx';
 import useHarvestData from './hooks/useHarvestData.js';
 import useMaintenanceData from './hooks/useMaintenanceData.js';
 import useTheme from './hooks/useTheme.js';
@@ -154,6 +155,12 @@ const userInitial = userName
     setPage('location-detail');
     setMobileOpen(false);
   };
+
+  const openIspoDocuments = (location) => {
+  setDetailLocation(location);
+  setPage('ispo-documents');
+  setMobileOpen(false);
+};
 
   const filterMaintenanceByType = (type) => {
     setMaintenanceFilters((prev) => ({ ...prev, maintenanceType: type }));
@@ -368,17 +375,26 @@ if (!user) {
             )}
 
             {page === 'location-detail' && (
-              <LocationDetailPage
-                locationId={detailLocation?.id}
-                initialLocation={detailLocation}
-                onBack={() => setPage('locations')}
-                onEdit={(loc) => setMasterModal({ type: 'location', ...loc })}
-                onDeleted={async () => {
-                  setPage('locations');
-                  await refreshAll();
-                }}
-              />
-            )}
+  <LocationDetailPage
+    locationId={detailLocation?.id}
+    initialLocation={detailLocation}
+    onBack={() => setPage('locations')}
+    onEdit={(loc) => setMasterModal({ type: 'location', ...loc })}
+    onOpenIspoDocuments={openIspoDocuments}
+    onDeleted={async () => {
+      setPage('locations');
+      await refreshAll();
+    }}
+  />
+)}
+
+{page === 'ispo-documents' && (
+  <IspoDocumentsPage
+    location={detailLocation}
+    onBack={() => setPage('location-detail')}
+    onNotify={notify}
+  />
+)}
 
             {page === 'harvesters' && (
               <MasterPage

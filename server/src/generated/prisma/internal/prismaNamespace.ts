@@ -400,7 +400,9 @@ export const ModelName = {
   locations: 'locations',
   harvesters: 'harvesters',
   harvest_records: 'harvest_records',
-  maintenance_records: 'maintenance_records'
+  maintenance_records: 'maintenance_records',
+  ispo_document_types: 'ispo_document_types',
+  ispo_documents: 'ispo_documents'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "locations" | "harvesters" | "harvest_records" | "maintenance_records"
+    modelProps: "locations" | "harvesters" | "harvest_records" | "maintenance_records" | "ispo_document_types" | "ispo_documents"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -716,6 +718,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ispo_document_types: {
+      payload: Prisma.$ispo_document_typesPayload<ExtArgs>
+      fields: Prisma.ispo_document_typesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ispo_document_typesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ispo_document_typesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>
+        }
+        findFirst: {
+          args: Prisma.ispo_document_typesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ispo_document_typesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>
+        }
+        findMany: {
+          args: Prisma.ispo_document_typesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>[]
+        }
+        create: {
+          args: Prisma.ispo_document_typesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>
+        }
+        createMany: {
+          args: Prisma.ispo_document_typesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ispo_document_typesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>[]
+        }
+        delete: {
+          args: Prisma.ispo_document_typesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>
+        }
+        update: {
+          args: Prisma.ispo_document_typesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>
+        }
+        deleteMany: {
+          args: Prisma.ispo_document_typesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ispo_document_typesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ispo_document_typesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>[]
+        }
+        upsert: {
+          args: Prisma.ispo_document_typesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_document_typesPayload>
+        }
+        aggregate: {
+          args: Prisma.Ispo_document_typesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIspo_document_types>
+        }
+        groupBy: {
+          args: Prisma.ispo_document_typesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Ispo_document_typesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ispo_document_typesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Ispo_document_typesCountAggregateOutputType> | number
+        }
+      }
+    }
+    ispo_documents: {
+      payload: Prisma.$ispo_documentsPayload<ExtArgs>
+      fields: Prisma.ispo_documentsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ispo_documentsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ispo_documentsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>
+        }
+        findFirst: {
+          args: Prisma.ispo_documentsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ispo_documentsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>
+        }
+        findMany: {
+          args: Prisma.ispo_documentsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>[]
+        }
+        create: {
+          args: Prisma.ispo_documentsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>
+        }
+        createMany: {
+          args: Prisma.ispo_documentsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ispo_documentsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>[]
+        }
+        delete: {
+          args: Prisma.ispo_documentsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>
+        }
+        update: {
+          args: Prisma.ispo_documentsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>
+        }
+        deleteMany: {
+          args: Prisma.ispo_documentsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ispo_documentsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ispo_documentsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>[]
+        }
+        upsert: {
+          args: Prisma.ispo_documentsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ispo_documentsPayload>
+        }
+        aggregate: {
+          args: Prisma.Ispo_documentsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIspo_documents>
+        }
+        groupBy: {
+          args: Prisma.ispo_documentsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Ispo_documentsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ispo_documentsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Ispo_documentsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -817,6 +967,44 @@ export const Maintenance_recordsScalarFieldEnum = {
 } as const
 
 export type Maintenance_recordsScalarFieldEnum = (typeof Maintenance_recordsScalarFieldEnum)[keyof typeof Maintenance_recordsScalarFieldEnum]
+
+
+export const Ispo_document_typesScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  sort_order: 'sort_order',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Ispo_document_typesScalarFieldEnum = (typeof Ispo_document_typesScalarFieldEnum)[keyof typeof Ispo_document_typesScalarFieldEnum]
+
+
+export const Ispo_documentsScalarFieldEnum = {
+  id: 'id',
+  location_id: 'location_id',
+  document_type_id: 'document_type_id',
+  document_number: 'document_number',
+  letter_type: 'letter_type',
+  issue_date: 'issue_date',
+  expiry_date: 'expiry_date',
+  issuer: 'issuer',
+  description: 'description',
+  original_filename: 'original_filename',
+  storage_path: 'storage_path',
+  mime_type: 'mime_type',
+  file_size_bytes: 'file_size_bytes',
+  review_status: 'review_status',
+  reviewer_notes: 'reviewer_notes',
+  reviewed_at: 'reviewed_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Ispo_documentsScalarFieldEnum = (typeof Ispo_documentsScalarFieldEnum)[keyof typeof Ispo_documentsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -930,6 +1118,13 @@ export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'BigInt[]'
  */
 export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 /**
@@ -1087,6 +1282,8 @@ export type GlobalOmitConfig = {
   harvesters?: Prisma.harvestersOmit
   harvest_records?: Prisma.harvest_recordsOmit
   maintenance_records?: Prisma.maintenance_recordsOmit
+  ispo_document_types?: Prisma.ispo_document_typesOmit
+  ispo_documents?: Prisma.ispo_documentsOmit
 }
 
 /* Types for Logging */

@@ -132,6 +132,7 @@ router.post('/', asyncHandler(async (req, res) => {
     harvester_id,
     bunch_count,
     total_weight_kg,
+    price_per_kg,
     notes,
   } = req.body;
 
@@ -172,10 +173,22 @@ router.post('/', asyncHandler(async (req, res) => {
       harvester_id: harvester_id ? Number(harvester_id) : null,
       bunch_count: Number(bunch_count),
       total_weight_kg:
-        total_weight_kg === '' || total_weight_kg == null
-          ? null
-          : Number(total_weight_kg),
-      notes: String(notes ?? '').trim() || null,
+  total_weight_kg === '' || total_weight_kg == null
+    ? null
+    : Number(total_weight_kg),
+
+price_per_kg:
+  price_per_kg === '' || price_per_kg == null
+    ? null
+    : Number(price_per_kg),
+
+total_price:
+  total_weight_kg === '' || total_weight_kg == null ||
+  price_per_kg === '' || price_per_kg == null
+    ? null
+    : Number(total_weight_kg) * Number(price_per_kg),
+
+notes: String(notes ?? '').trim() || null,
     },
     include: harvestInclude,
   });
@@ -191,6 +204,7 @@ router.put('/:id', asyncHandler(async (req, res) => {
     harvester_id,
     bunch_count,
     total_weight_kg,
+    price_per_kg,
     notes,
   } = req.body;
 
@@ -223,6 +237,12 @@ router.put('/:id', asyncHandler(async (req, res) => {
       message: 'Berat harus bernilai nol atau lebih.',
     });
   }
+  
+  if (!optionalNonNegativeNumber(price_per_kg)) {
+  return res.status(400).json({
+    message: 'Harga TBS harus bernilai nol atau lebih.',
+  });
+}
 
   if (harvester_id && !positiveInteger(harvester_id)) {
     return res.status(400).json({
@@ -253,11 +273,23 @@ router.put('/:id', asyncHandler(async (req, res) => {
       harvester_id: harvester_id ? Number(harvester_id) : null,
       bunch_count: Number(bunch_count),
       total_weight_kg:
-        total_weight_kg === '' || total_weight_kg == null
-          ? null
-          : Number(total_weight_kg),
-      notes: String(notes ?? '').trim() || null,
-      updated_at: new Date(),
+  total_weight_kg === '' || total_weight_kg == null
+    ? null
+    : Number(total_weight_kg),
+
+price_per_kg:
+  price_per_kg === '' || price_per_kg == null
+    ? null
+    : Number(price_per_kg),
+
+total_price:
+  total_weight_kg === '' || total_weight_kg == null ||
+  price_per_kg === '' || price_per_kg == null
+    ? null
+    : Number(total_weight_kg) * Number(price_per_kg),
+
+notes: String(notes ?? '').trim() || null,
+updated_at: new Date(),
     },
     include: harvestInclude,
   });

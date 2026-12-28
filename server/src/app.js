@@ -4,11 +4,13 @@ import express from 'express';
 import cors from 'cors';
 
 import db from './config/database.js';
-
+import multer from "multer";
 import masterRoutes from './routes/masterRoutes.js';
 import harvestRoutes from './routes/harvestRoutes.js';
 import maintenanceRoutes from './routes/maintenanceRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
+import ispoDocumentRoutes from "./routes/ispoDocumentRoutes.js";
+
 
 const app = express();
 const port = Number(process.env.PORT || 4000);
@@ -70,6 +72,7 @@ app.use('/api', masterRoutes);
 app.use('/api/harvest-records', harvestRoutes);
 app.use('/api/maintenance-records', maintenanceRoutes);
 app.use('/api', reportRoutes);
+app.use("/api/ispo-documents", ispoDocumentRoutes);
 
 // =====================================================
 // 404 HANDLER
@@ -81,6 +84,8 @@ app.use((req, res) => {
   });
 });
 
+
+
 // =====================================================
 // GLOBAL ERROR HANDLER
 // =====================================================
@@ -88,6 +93,27 @@ app.use((req, res) => {
 app.use((error, _req, res, _next) => {
   console.error('Server error:', error);
 
+  // Error Multer
+  if (error instanceof multer.MulterError) {
+    return res.status(400).json({
+      message:
+        error.code === 'LIMIT_FILE_SIZE'
+          ? 'Ukuran file maksimal 10 MB.'
+          : error.message,
+    });
+  }
+
+  // Error validasi file
+  if (
+    error.message === 'Format file harus PDF, JPG, atau PNG.' ||
+    error.message === 'Ukuran file maksimal 10 MB.'
+  ) {
+    return res.status(400).json({
+      message: error.message,
+    });
+  }
+
+  // Error Prisma
   if (error.code === 'P2002') {
     return res.status(409).json({
       message: 'Data sudah terdaftar atau terjadi duplikasi.',
@@ -106,7 +132,7 @@ app.use((error, _req, res, _next) => {
     });
   }
 
-  res.status(500).json({
+  return res.status(500).json({
     message: 'Terjadi kesalahan pada server.',
   });
 });

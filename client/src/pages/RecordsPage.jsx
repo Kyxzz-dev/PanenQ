@@ -60,7 +60,7 @@ export default function RecordsPage({
             <option value="">Semua lokasi</option>
             {locations.map((l) => (
               <option key={l.id} value={l.id}>
-                {l.name}
+                {l.name} - {l.description}
               </option>
             ))}
           </select>

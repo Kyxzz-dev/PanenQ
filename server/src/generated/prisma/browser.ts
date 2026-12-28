@@ -37,3 +37,13 @@ export type harvest_records = Prisma.harvest_recordsModel
  * 
  */
 export type maintenance_records = Prisma.maintenance_recordsModel
+/**
+ * Model ispo_document_types
+ * 
+ */
+export type ispo_document_types = Prisma.ispo_document_typesModel
+/**
+ * Model ispo_documents
+ * 
+ */
+export type ispo_documents = Prisma.ispo_documentsModel

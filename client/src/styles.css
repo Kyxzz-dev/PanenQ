@@ -646,6 +646,248 @@ button {
   transform: rotate(-25deg);
 }
 
+
+/* =========================================
+   ISPO MODAL - CLEAN MODERN REDESIGN
+========================================= */
+
+/* Overlay */
+.modal-backdrop:has(.ispo-form-modal) {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100dvh;
+  padding: 24px;
+
+  overflow: hidden;
+
+  /* Efek blur seperti modal Ubah Lokasi */
+  background: rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Main modal */
+.ispo-form-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(700px, 100%);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+/* Header */
+.ispo-form-modal .modal-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.ispo-form-modal .modal-header h3 {
+  margin: 5px 0 0;
+  font-size: 19px;
+  font-weight: 750;
+  color: var(--text-primary);
+}
+
+/* Form layout */
+.ispo-form-modal form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.ispo-form-modal .modal-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  padding: 24px 26px;
+  background: var(--surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.ispo-form-modal .modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ispo-form-modal .modal-body::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: var(--border);
+}
+
+/* Remove nested cards */
+.ispo-form-modal .form-group {
+  margin: 0 0 19px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ispo-form-modal .form-group > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Input fields */
+.ispo-form-modal .form-input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px;
+  outline: none;
+  background: var(--surface-subtle) !important;
+  color: var(--text-primary);
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ispo-form-modal .form-input:hover {
+  border-color: var(--text-muted) !important;
+}
+
+.ispo-form-modal .form-input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.ispo-form-modal .form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ispo-form-modal select.form-input {
+  cursor: pointer;
+}
+
+.ispo-form-modal textarea.form-input {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Two-column fields */
+.ispo-form-modal .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 0;
+}
+
+/* File upload */
+.ispo-form-modal .ispo-file-picker {
+  display: flex !important;
+  align-items: center;
+  gap: 13px;
+  min-height: 76px;
+  padding: 16px;
+  border: 1px dashed var(--primary) !important;
+  border-radius: 10px;
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ispo-form-modal .ispo-file-picker:hover {
+  border-style: solid !important;
+  filter: brightness(0.97);
+}
+
+.ispo-form-modal .ispo-file-picker span {
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ispo-form-modal .ispo-file-picker input {
+  display: none;
+}
+
+.ispo-form-modal .form-group small {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Edit information */
+.ispo-form-modal .ispo-edit-note {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Footer */
+.ispo-form-modal .modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 17px 26px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .modal-backdrop:has(.ispo-form-modal) {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .ispo-form-modal {
+    width: 100%;
+    max-height: calc(100dvh - 20px);
+    border-radius: 16px;
+  }
+
+  .ispo-form-modal .modal-header {
+    padding: 18px;
+  }
+
+  .ispo-form-modal .modal-body {
+    padding: 18px;
+  }
+
+  .ispo-form-modal .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ispo-form-modal .modal-footer {
+    padding: 14px 18px;
+  }
+}
+
+
+
 /* Section Titles & Stat Cards */
 .section-title {
   display: flex;
@@ -2000,6 +2242,202 @@ tbody tr:hover {
 .scrim,
 .mobile-bottom-nav {
   display: none;
+}
+
+/* =========================
+   ISPO DOCUMENTS
+========================= */
+
+.ispo-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Hilangkan border dan efek timbul dari panel global */
+.ispo-page .panel,
+.ispo-page .panel:hover {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Layout actions */
+.ispo-page .page-actions,
+.ispo-toolbar-actions,
+.ispo-category-actions,
+.ispo-document-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Informasi lokasi */
+.ispo-location-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ispo-location-icon,
+.ispo-document-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface-secondary, #f1f5f2);
+  color: var(--primary, #27834b);
+}
+
+.ispo-location-card h3,
+.ispo-toolbar h3,
+.ispo-category h3 {
+  margin: 3px 0;
+}
+
+.ispo-location-card p {
+  margin: 4px 0 0;
+  color: var(--text-secondary, #718078);
+  font-size: 13px;
+}
+
+.ispo-location-count {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.ispo-location-count strong {
+  font-size: 24px;
+}
+
+.ispo-location-count span,
+.ispo-count {
+  color: var(--text-secondary, #718078);
+  font-size: 12px;
+}
+
+/* Toolbar */
+.ispo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ispo-toolbar-actions input {
+  min-width: 240px;
+}
+
+/* Kategori */
+.ispo-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ispo-category {
+  min-width: 0;
+}
+
+.ispo-category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border: none;
+}
+
+.ispo-category-header .page-desc {
+  margin: 5px 0 0;
+}
+
+.ispo-category-actions {
+  flex-shrink: 0;
+}
+
+.ispo-category-empty,
+.ispo-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-secondary, #718078);
+  font-size: 13px;
+}
+
+.ispo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Daftar dokumen */
+.ispo-document-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ispo-document-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 0;
+  border: none;
+}
+
+.ispo-document-item:last-child {
+  padding-bottom: 0;
+}
+
+.ispo-document-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.ispo-document-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ispo-document-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.ispo-document-title h4 {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ispo-status {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-pending {
+  background: #fff4d6;
+  color: #946200;
+}
+
+.status-complete {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-revision {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 /* Item navigasi utama */

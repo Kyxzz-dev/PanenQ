@@ -9,6 +9,7 @@ export default function RecordModal({ initial, locations, harvesters, onClose, o
     harvester_id: initial.harvester_id || '',
     bunch_count: initial.bunch_count || '',
     total_weight_kg: initial.total_weight_kg ?? '',
+    price_per_kg: initial.price_per_kg ?? '',
     notes: initial.notes || '',
   });
   const [saving, setSaving] = useState(false);
@@ -24,6 +25,7 @@ export default function RecordModal({ initial, locations, harvesters, onClose, o
       harvester_id: form.harvester_id ? Number(form.harvester_id) : null,
       bunch_count: Number(form.bunch_count),
       total_weight_kg: form.total_weight_kg === '' ? null : Number(form.total_weight_kg),
+      price_per_kg: form.price_per_kg === '' ? null : Number(form.price_per_kg),
     });
     setSaving(false);
   };
@@ -47,7 +49,7 @@ export default function RecordModal({ initial, locations, harvesters, onClose, o
             <option value="">Pilih lokasi</option>
             {locations.map((l) => (
               <option key={l.id} value={l.id}>
-                {l.name}
+                {l.name} - {l.description}
               </option>
             ))}
           </select>
@@ -55,7 +57,7 @@ export default function RecordModal({ initial, locations, harvesters, onClose, o
         <label>
           Pemanen
           <select name="harvester_id" value={form.harvester_id} onChange={update}>
-            <option value="">Pilih pemanen (opsional)</option>
+            <option value="">Pilih pemanen</option>
             {harvesters
               .filter((h) => h.is_active)
               .map((h) => (
@@ -72,7 +74,7 @@ export default function RecordModal({ initial, locations, harvesters, onClose, o
             name="bunch_count"
             min="1"
             step="1"
-            placeholder="Contoh: 85"
+            placeholder=""
             value={form.bunch_count}
             onChange={update}
             required
@@ -85,8 +87,20 @@ export default function RecordModal({ initial, locations, harvesters, onClose, o
             name="total_weight_kg"
             min="0"
             step="0.01"
-            placeholder="Opsional"
+            placeholder=""
             value={form.total_weight_kg}
+            onChange={update}
+          />
+        </label>
+        <label>
+          Harga TBS (kg)
+          <input
+            type="number"
+            name="price_per_kg"
+            min="0"
+            step="0.01"
+            placeholder=""
+            value={form.price_per_kg}
             onChange={update}
           />
         </label>
@@ -95,7 +109,7 @@ export default function RecordModal({ initial, locations, harvesters, onClose, o
           <textarea
             name="notes"
             rows="3"
-            placeholder="Tambahkan keterangan jika diperlukan..."
+            placeholder="Tambahkan keterangan ..."
             value={form.notes}
             onChange={update}
           />

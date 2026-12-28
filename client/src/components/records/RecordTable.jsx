@@ -24,6 +24,7 @@ export default function RecordTable({ rows, onEdit, onDelete, compact = false })
             <th>PEMANEN</th>
             <th>JUMLAH TANDAN</th>
             <th>BERAT TOTAL</th>
+            <th>HASIL</th>
             {!compact && <th>AKSI</th>}
           </tr>
         </thead>
@@ -48,6 +49,13 @@ export default function RecordTable({ rows, onEdit, onDelete, compact = false })
                   <span className="muted">—</span>
                 ) : (
                   `${formatNumber(r.total_weight_kg)} kg`
+                )}
+              </td>
+               <td>
+                {r.total_weight_kg == null ? (
+                  <span className="muted">—</span>
+                ) : (
+                  `Rp ${formatNumber(r.total_price)} `
                 )}
               </td>
               {!compact && (

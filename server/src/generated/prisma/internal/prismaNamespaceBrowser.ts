@@ -54,7 +54,9 @@ export const ModelName = {
   locations: 'locations',
   harvesters: 'harvesters',
   harvest_records: 'harvest_records',
-  maintenance_records: 'maintenance_records'
+  maintenance_records: 'maintenance_records',
+  ispo_document_types: 'ispo_document_types',
+  ispo_documents: 'ispo_documents'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -135,6 +137,44 @@ export const Maintenance_recordsScalarFieldEnum = {
 } as const
 
 export type Maintenance_recordsScalarFieldEnum = (typeof Maintenance_recordsScalarFieldEnum)[keyof typeof Maintenance_recordsScalarFieldEnum]
+
+
+export const Ispo_document_typesScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  sort_order: 'sort_order',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Ispo_document_typesScalarFieldEnum = (typeof Ispo_document_typesScalarFieldEnum)[keyof typeof Ispo_document_typesScalarFieldEnum]
+
+
+export const Ispo_documentsScalarFieldEnum = {
+  id: 'id',
+  location_id: 'location_id',
+  document_type_id: 'document_type_id',
+  document_number: 'document_number',
+  letter_type: 'letter_type',
+  issue_date: 'issue_date',
+  expiry_date: 'expiry_date',
+  issuer: 'issuer',
+  description: 'description',
+  original_filename: 'original_filename',
+  storage_path: 'storage_path',
+  mime_type: 'mime_type',
+  file_size_bytes: 'file_size_bytes',
+  review_status: 'review_status',
+  reviewer_notes: 'reviewer_notes',
+  reviewed_at: 'reviewed_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Ispo_documentsScalarFieldEnum = (typeof Ispo_documentsScalarFieldEnum)[keyof typeof Ispo_documentsScalarFieldEnum]
 
 
 export const SortOrder = {

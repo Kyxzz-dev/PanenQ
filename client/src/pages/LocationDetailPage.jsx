@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Download,
   FileJson,
+  FileText,
   MapPinned,
   Pencil,
   Trash2,
@@ -24,7 +25,7 @@ function countPoints(geometry) {
   return total;
 }
 
-export default function LocationDetailPage({ locationId, initialLocation, onBack, onEdit }) {
+export default function LocationDetailPage({ locationId, initialLocation, onBack, onEdit, onOpenIspoDocuments}) {
   const [location, setLocation] = useState(initialLocation || null);
   const [geojson, setGeojson] = useState(null);
   const [loading, setLoading] = useState(!initialLocation);
@@ -133,10 +134,19 @@ export default function LocationDetailPage({ locationId, initialLocation, onBack
             <button type="button" className="btn btn-outline" onClick={onBack}>
               <ArrowLeft size={16} /> Kembali
             </button>
+             <button
+  type="button"
+  className="btn btn-outline"
+  onClick={() => onOpenIspoDocuments(location)}
+  disabled={!location}
+>
+  <FileText size={16} /> Informasi Surat
+</button>
             {location && (
               <button type="button" className="btn btn-primary" onClick={() => onEdit(location)}>
                 <Pencil size={15} /> Ubah Lokasi
               </button>
+              
             )}
           </div>
         }

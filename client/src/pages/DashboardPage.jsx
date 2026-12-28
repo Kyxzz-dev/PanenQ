@@ -78,6 +78,13 @@ export default function DashboardPage({ data, onAdd, onNavigate }) {
           unit="tandan"
           tone="purple"
         />
+        <StatCard
+          icon={ChartNoAxesCombined}
+          label="Total Hasil"
+          value={formatNumber(all.total_price)}
+          unit="Rupiah"
+          tone="purple"
+        />
       </div>
       <div className="section-title table-section-heading">
         <div>

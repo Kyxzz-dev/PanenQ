@@ -15,6 +15,7 @@ model locations {
   geojson             String?
   harvest_records     harvest_records[]
   maintenance_records maintenance_records[]
+  ispo_documents      ispo_documents[]
 
   @@map("locations")
 }
@@ -40,7 +41,7 @@ model harvest_records {
   total_weight_kg Float?      @db.Real
   notes           String?
   created_at      String      @default(dbgenerated("CURRENT_TIMESTAMP"))
-  updated_at      DateTime    @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime    @updatedAt @db.Timestamptz(6)
   price_per_kg    Decimal?    @default(0) @db.Decimal(12, 2)
   total_price     Decimal?    @default(0) @db.Decimal(14, 2)
   harvester       harvesters? @relation(fields: [harvester_id], references: [id])
@@ -79,4 +80,54 @@ model maintenance_records {
   @@index([location_id], map: "idx_maintenance_location")
   @@index([maintenance_type], map: "idx_maintenance_type")
   @@map("maintenance_records")
+}
+
+model ispo_document_types {
+  id          Int              @id @default(autoincrement())
+  code        String           @unique
+  name        String
+  description String?
+  sort_order  Int              @default(0)
+  is_active   Boolean          @default(true)
+
+  documents   ispo_documents[]
+
+  created_at  DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime         @updatedAt @db.Timestamptz(6)
+
+  @@map("ispo_document_types")
+}
+
+model ispo_documents {
+  id                Int                 @id @default(autoincrement())
+  location_id       Int
+  document_type_id  Int
+
+  document_number   String?
+  letter_type       String?
+  issue_date        DateTime?           @db.Date
+  expiry_date       DateTime?           @db.Date
+  issuer            String?
+  description       String?
+
+  original_filename String?
+  storage_path      String?
+  mime_type         String?
+  file_size_bytes   Int?
+
+  review_status     String              @default("pending")
+  reviewer_notes    String?
+  reviewed_at       DateTime?           @db.Timestamptz(6)
+
+  created_at        DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime            @updatedAt @db.Timestamptz(6)
+
+  location          locations           @relation(fields: [location_id], references: [id], onDelete: Restrict)
+  document_type     ispo_document_types @relation(fields: [document_type_id], references: [id], onDelete: Restrict)
+
+  @@index([location_id])
+  @@index([document_type_id])
+  @@index([review_status])
+
+  @@map("ispo_documents")
 }

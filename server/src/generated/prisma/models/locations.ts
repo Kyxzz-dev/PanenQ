@@ -218,6 +218,7 @@ export type locationsWhereInput = {
   geojson?: Prisma.StringNullableFilter<"locations"> | string | null
   harvest_records?: Prisma.Harvest_recordsListRelationFilter
   maintenance_records?: Prisma.Maintenance_recordsListRelationFilter
+  ispo_documents?: Prisma.Ispo_documentsListRelationFilter
 }
 
 export type locationsOrderByWithRelationInput = {
@@ -228,6 +229,7 @@ export type locationsOrderByWithRelationInput = {
   geojson?: Prisma.SortOrderInput | Prisma.SortOrder
   harvest_records?: Prisma.harvest_recordsOrderByRelationAggregateInput
   maintenance_records?: Prisma.maintenance_recordsOrderByRelationAggregateInput
+  ispo_documents?: Prisma.ispo_documentsOrderByRelationAggregateInput
 }
 
 export type locationsWhereUniqueInput = Prisma.AtLeast<{
@@ -241,6 +243,7 @@ export type locationsWhereUniqueInput = Prisma.AtLeast<{
   geojson?: Prisma.StringNullableFilter<"locations"> | string | null
   harvest_records?: Prisma.Harvest_recordsListRelationFilter
   maintenance_records?: Prisma.Maintenance_recordsListRelationFilter
+  ispo_documents?: Prisma.Ispo_documentsListRelationFilter
 }, "id" | "name">
 
 export type locationsOrderByWithAggregationInput = {
@@ -274,6 +277,7 @@ export type locationsCreateInput = {
   geojson?: string | null
   harvest_records?: Prisma.harvest_recordsCreateNestedManyWithoutLocationInput
   maintenance_records?: Prisma.maintenance_recordsCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsCreateNestedManyWithoutLocationInput
 }
 
 export type locationsUncheckedCreateInput = {
@@ -284,6 +288,7 @@ export type locationsUncheckedCreateInput = {
   geojson?: string | null
   harvest_records?: Prisma.harvest_recordsUncheckedCreateNestedManyWithoutLocationInput
   maintenance_records?: Prisma.maintenance_recordsUncheckedCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type locationsUpdateInput = {
@@ -293,6 +298,7 @@ export type locationsUpdateInput = {
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   harvest_records?: Prisma.harvest_recordsUpdateManyWithoutLocationNestedInput
   maintenance_records?: Prisma.maintenance_recordsUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUpdateManyWithoutLocationNestedInput
 }
 
 export type locationsUncheckedUpdateInput = {
@@ -303,6 +309,7 @@ export type locationsUncheckedUpdateInput = {
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   harvest_records?: Prisma.harvest_recordsUncheckedUpdateManyWithoutLocationNestedInput
   maintenance_records?: Prisma.maintenance_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type locationsCreateManyInput = {
@@ -409,12 +416,27 @@ export type locationsUpdateOneRequiredWithoutMaintenance_recordsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.locationsUpdateToOneWithWhereWithoutMaintenance_recordsInput, Prisma.locationsUpdateWithoutMaintenance_recordsInput>, Prisma.locationsUncheckedUpdateWithoutMaintenance_recordsInput>
 }
 
+export type locationsCreateNestedOneWithoutIspo_documentsInput = {
+  create?: Prisma.XOR<Prisma.locationsCreateWithoutIspo_documentsInput, Prisma.locationsUncheckedCreateWithoutIspo_documentsInput>
+  connectOrCreate?: Prisma.locationsCreateOrConnectWithoutIspo_documentsInput
+  connect?: Prisma.locationsWhereUniqueInput
+}
+
+export type locationsUpdateOneRequiredWithoutIspo_documentsNestedInput = {
+  create?: Prisma.XOR<Prisma.locationsCreateWithoutIspo_documentsInput, Prisma.locationsUncheckedCreateWithoutIspo_documentsInput>
+  connectOrCreate?: Prisma.locationsCreateOrConnectWithoutIspo_documentsInput
+  upsert?: Prisma.locationsUpsertWithoutIspo_documentsInput
+  connect?: Prisma.locationsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.locationsUpdateToOneWithWhereWithoutIspo_documentsInput, Prisma.locationsUpdateWithoutIspo_documentsInput>, Prisma.locationsUncheckedUpdateWithoutIspo_documentsInput>
+}
+
 export type locationsCreateWithoutHarvest_recordsInput = {
   name: string
   description?: string | null
   created_at?: string
   geojson?: string | null
   maintenance_records?: Prisma.maintenance_recordsCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsCreateNestedManyWithoutLocationInput
 }
 
 export type locationsUncheckedCreateWithoutHarvest_recordsInput = {
@@ -424,6 +446,7 @@ export type locationsUncheckedCreateWithoutHarvest_recordsInput = {
   created_at?: string
   geojson?: string | null
   maintenance_records?: Prisma.maintenance_recordsUncheckedCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type locationsCreateOrConnectWithoutHarvest_recordsInput = {
@@ -448,6 +471,7 @@ export type locationsUpdateWithoutHarvest_recordsInput = {
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maintenance_records?: Prisma.maintenance_recordsUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUpdateManyWithoutLocationNestedInput
 }
 
 export type locationsUncheckedUpdateWithoutHarvest_recordsInput = {
@@ -457,6 +481,7 @@ export type locationsUncheckedUpdateWithoutHarvest_recordsInput = {
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maintenance_records?: Prisma.maintenance_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type locationsCreateWithoutMaintenance_recordsInput = {
@@ -465,6 +490,7 @@ export type locationsCreateWithoutMaintenance_recordsInput = {
   created_at?: string
   geojson?: string | null
   harvest_records?: Prisma.harvest_recordsCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsCreateNestedManyWithoutLocationInput
 }
 
 export type locationsUncheckedCreateWithoutMaintenance_recordsInput = {
@@ -474,6 +500,7 @@ export type locationsUncheckedCreateWithoutMaintenance_recordsInput = {
   created_at?: string
   geojson?: string | null
   harvest_records?: Prisma.harvest_recordsUncheckedCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type locationsCreateOrConnectWithoutMaintenance_recordsInput = {
@@ -498,6 +525,7 @@ export type locationsUpdateWithoutMaintenance_recordsInput = {
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   harvest_records?: Prisma.harvest_recordsUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUpdateManyWithoutLocationNestedInput
 }
 
 export type locationsUncheckedUpdateWithoutMaintenance_recordsInput = {
@@ -507,6 +535,61 @@ export type locationsUncheckedUpdateWithoutMaintenance_recordsInput = {
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   harvest_records?: Prisma.harvest_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type locationsCreateWithoutIspo_documentsInput = {
+  name: string
+  description?: string | null
+  created_at?: string
+  geojson?: string | null
+  harvest_records?: Prisma.harvest_recordsCreateNestedManyWithoutLocationInput
+  maintenance_records?: Prisma.maintenance_recordsCreateNestedManyWithoutLocationInput
+}
+
+export type locationsUncheckedCreateWithoutIspo_documentsInput = {
+  id?: number
+  name: string
+  description?: string | null
+  created_at?: string
+  geojson?: string | null
+  harvest_records?: Prisma.harvest_recordsUncheckedCreateNestedManyWithoutLocationInput
+  maintenance_records?: Prisma.maintenance_recordsUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type locationsCreateOrConnectWithoutIspo_documentsInput = {
+  where: Prisma.locationsWhereUniqueInput
+  create: Prisma.XOR<Prisma.locationsCreateWithoutIspo_documentsInput, Prisma.locationsUncheckedCreateWithoutIspo_documentsInput>
+}
+
+export type locationsUpsertWithoutIspo_documentsInput = {
+  update: Prisma.XOR<Prisma.locationsUpdateWithoutIspo_documentsInput, Prisma.locationsUncheckedUpdateWithoutIspo_documentsInput>
+  create: Prisma.XOR<Prisma.locationsCreateWithoutIspo_documentsInput, Prisma.locationsUncheckedCreateWithoutIspo_documentsInput>
+  where?: Prisma.locationsWhereInput
+}
+
+export type locationsUpdateToOneWithWhereWithoutIspo_documentsInput = {
+  where?: Prisma.locationsWhereInput
+  data: Prisma.XOR<Prisma.locationsUpdateWithoutIspo_documentsInput, Prisma.locationsUncheckedUpdateWithoutIspo_documentsInput>
+}
+
+export type locationsUpdateWithoutIspo_documentsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_records?: Prisma.harvest_recordsUpdateManyWithoutLocationNestedInput
+  maintenance_records?: Prisma.maintenance_recordsUpdateManyWithoutLocationNestedInput
+}
+
+export type locationsUncheckedUpdateWithoutIspo_documentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_records?: Prisma.harvest_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  maintenance_records?: Prisma.maintenance_recordsUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 
@@ -517,11 +600,13 @@ export type locationsUncheckedUpdateWithoutMaintenance_recordsInput = {
 export type LocationsCountOutputType = {
   harvest_records: number
   maintenance_records: number
+  ispo_documents: number
 }
 
 export type LocationsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   harvest_records?: boolean | LocationsCountOutputTypeCountHarvest_recordsArgs
   maintenance_records?: boolean | LocationsCountOutputTypeCountMaintenance_recordsArgs
+  ispo_documents?: boolean | LocationsCountOutputTypeCountIspo_documentsArgs
 }
 
 /**
@@ -548,6 +633,13 @@ export type LocationsCountOutputTypeCountMaintenance_recordsArgs<ExtArgs extends
   where?: Prisma.maintenance_recordsWhereInput
 }
 
+/**
+ * LocationsCountOutputType without action
+ */
+export type LocationsCountOutputTypeCountIspo_documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ispo_documentsWhereInput
+}
+
 
 export type locationsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -557,6 +649,7 @@ export type locationsSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   geojson?: boolean
   harvest_records?: boolean | Prisma.locations$harvest_recordsArgs<ExtArgs>
   maintenance_records?: boolean | Prisma.locations$maintenance_recordsArgs<ExtArgs>
+  ispo_documents?: boolean | Prisma.locations$ispo_documentsArgs<ExtArgs>
   _count?: boolean | Prisma.LocationsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["locations"]>
 
@@ -588,6 +681,7 @@ export type locationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type locationsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   harvest_records?: boolean | Prisma.locations$harvest_recordsArgs<ExtArgs>
   maintenance_records?: boolean | Prisma.locations$maintenance_recordsArgs<ExtArgs>
+  ispo_documents?: boolean | Prisma.locations$ispo_documentsArgs<ExtArgs>
   _count?: boolean | Prisma.LocationsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type locationsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -598,6 +692,7 @@ export type $locationsPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     harvest_records: Prisma.$harvest_recordsPayload<ExtArgs>[]
     maintenance_records: Prisma.$maintenance_recordsPayload<ExtArgs>[]
+    ispo_documents: Prisma.$ispo_documentsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1001,6 +1096,7 @@ export interface Prisma__locationsClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   harvest_records<T extends Prisma.locations$harvest_recordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locations$harvest_recordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$harvest_recordsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   maintenance_records<T extends Prisma.locations$maintenance_recordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locations$maintenance_recordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$maintenance_recordsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ispo_documents<T extends Prisma.locations$ispo_documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locations$ispo_documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ispo_documentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1473,6 +1569,30 @@ export type locations$maintenance_recordsArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.Maintenance_recordsScalarFieldEnum | Prisma.Maintenance_recordsScalarFieldEnum[]
+}
+
+/**
+ * locations.ispo_documents
+ */
+export type locations$ispo_documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ispo_documents
+   */
+  select?: Prisma.ispo_documentsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ispo_documents
+   */
+  omit?: Prisma.ispo_documentsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ispo_documentsInclude<ExtArgs> | null
+  where?: Prisma.ispo_documentsWhereInput
+  orderBy?: Prisma.ispo_documentsOrderByWithRelationInput | Prisma.ispo_documentsOrderByWithRelationInput[]
+  cursor?: Prisma.ispo_documentsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Ispo_documentsScalarFieldEnum | Prisma.Ispo_documentsScalarFieldEnum[]
 }
 
 /**
