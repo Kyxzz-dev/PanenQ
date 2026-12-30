@@ -23,6 +23,12 @@ export const masterService = {
   deleteLocationGeojson: (id) =>
     api.delete(`/locations/${id}/geojson`),
 
+  // Lokasi Induk
+getEstateLocations: () => api.get('/estate-locations'),
+
+createEstateLocation: (payload) =>
+  api.post('/estate-locations', payload),
+
   // Pemanen
   getHarvesters: () => api.get('/harvesters'),
 

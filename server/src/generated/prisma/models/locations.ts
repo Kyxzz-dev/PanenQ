@@ -28,10 +28,14 @@ export type AggregateLocations = {
 
 export type LocationsAvgAggregateOutputType = {
   id: number | null
+  harvest_cost_rate: runtime.Decimal | null
+  estate_location_id: number | null
 }
 
 export type LocationsSumAggregateOutputType = {
   id: number | null
+  harvest_cost_rate: runtime.Decimal | null
+  estate_location_id: number | null
 }
 
 export type LocationsMinAggregateOutputType = {
@@ -40,6 +44,8 @@ export type LocationsMinAggregateOutputType = {
   description: string | null
   created_at: string | null
   geojson: string | null
+  harvest_cost_rate: runtime.Decimal | null
+  estate_location_id: number | null
 }
 
 export type LocationsMaxAggregateOutputType = {
@@ -48,6 +54,8 @@ export type LocationsMaxAggregateOutputType = {
   description: string | null
   created_at: string | null
   geojson: string | null
+  harvest_cost_rate: runtime.Decimal | null
+  estate_location_id: number | null
 }
 
 export type LocationsCountAggregateOutputType = {
@@ -56,16 +64,22 @@ export type LocationsCountAggregateOutputType = {
   description: number
   created_at: number
   geojson: number
+  harvest_cost_rate: number
+  estate_location_id: number
   _all: number
 }
 
 
 export type LocationsAvgAggregateInputType = {
   id?: true
+  harvest_cost_rate?: true
+  estate_location_id?: true
 }
 
 export type LocationsSumAggregateInputType = {
   id?: true
+  harvest_cost_rate?: true
+  estate_location_id?: true
 }
 
 export type LocationsMinAggregateInputType = {
@@ -74,6 +88,8 @@ export type LocationsMinAggregateInputType = {
   description?: true
   created_at?: true
   geojson?: true
+  harvest_cost_rate?: true
+  estate_location_id?: true
 }
 
 export type LocationsMaxAggregateInputType = {
@@ -82,6 +98,8 @@ export type LocationsMaxAggregateInputType = {
   description?: true
   created_at?: true
   geojson?: true
+  harvest_cost_rate?: true
+  estate_location_id?: true
 }
 
 export type LocationsCountAggregateInputType = {
@@ -90,6 +108,8 @@ export type LocationsCountAggregateInputType = {
   description?: true
   created_at?: true
   geojson?: true
+  harvest_cost_rate?: true
+  estate_location_id?: true
   _all?: true
 }
 
@@ -185,6 +205,8 @@ export type LocationsGroupByOutputType = {
   description: string | null
   created_at: string
   geojson: string | null
+  harvest_cost_rate: runtime.Decimal
+  estate_location_id: number | null
   _count: LocationsCountAggregateOutputType | null
   _avg: LocationsAvgAggregateOutputType | null
   _sum: LocationsSumAggregateOutputType | null
@@ -216,9 +238,13 @@ export type locationsWhereInput = {
   description?: Prisma.StringNullableFilter<"locations"> | string | null
   created_at?: Prisma.StringFilter<"locations"> | string
   geojson?: Prisma.StringNullableFilter<"locations"> | string | null
+  harvest_cost_rate?: Prisma.DecimalFilter<"locations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.IntNullableFilter<"locations"> | number | null
   harvest_records?: Prisma.Harvest_recordsListRelationFilter
   maintenance_records?: Prisma.Maintenance_recordsListRelationFilter
   ispo_documents?: Prisma.Ispo_documentsListRelationFilter
+  harvest_cost_recap_items?: Prisma.Harvest_cost_recap_itemsListRelationFilter
+  estate_location?: Prisma.XOR<Prisma.Estate_locationsNullableScalarRelationFilter, Prisma.estate_locationsWhereInput> | null
 }
 
 export type locationsOrderByWithRelationInput = {
@@ -227,9 +253,13 @@ export type locationsOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   geojson?: Prisma.SortOrderInput | Prisma.SortOrder
+  harvest_cost_rate?: Prisma.SortOrder
+  estate_location_id?: Prisma.SortOrderInput | Prisma.SortOrder
   harvest_records?: Prisma.harvest_recordsOrderByRelationAggregateInput
   maintenance_records?: Prisma.maintenance_recordsOrderByRelationAggregateInput
   ispo_documents?: Prisma.ispo_documentsOrderByRelationAggregateInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsOrderByRelationAggregateInput
+  estate_location?: Prisma.estate_locationsOrderByWithRelationInput
 }
 
 export type locationsWhereUniqueInput = Prisma.AtLeast<{
@@ -241,9 +271,13 @@ export type locationsWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"locations"> | string | null
   created_at?: Prisma.StringFilter<"locations"> | string
   geojson?: Prisma.StringNullableFilter<"locations"> | string | null
+  harvest_cost_rate?: Prisma.DecimalFilter<"locations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.IntNullableFilter<"locations"> | number | null
   harvest_records?: Prisma.Harvest_recordsListRelationFilter
   maintenance_records?: Prisma.Maintenance_recordsListRelationFilter
   ispo_documents?: Prisma.Ispo_documentsListRelationFilter
+  harvest_cost_recap_items?: Prisma.Harvest_cost_recap_itemsListRelationFilter
+  estate_location?: Prisma.XOR<Prisma.Estate_locationsNullableScalarRelationFilter, Prisma.estate_locationsWhereInput> | null
 }, "id" | "name">
 
 export type locationsOrderByWithAggregationInput = {
@@ -252,6 +286,8 @@ export type locationsOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   geojson?: Prisma.SortOrderInput | Prisma.SortOrder
+  harvest_cost_rate?: Prisma.SortOrder
+  estate_location_id?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.locationsCountOrderByAggregateInput
   _avg?: Prisma.locationsAvgOrderByAggregateInput
   _max?: Prisma.locationsMaxOrderByAggregateInput
@@ -268,6 +304,8 @@ export type locationsScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"locations"> | string | null
   created_at?: Prisma.StringWithAggregatesFilter<"locations"> | string
   geojson?: Prisma.StringNullableWithAggregatesFilter<"locations"> | string | null
+  harvest_cost_rate?: Prisma.DecimalWithAggregatesFilter<"locations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.IntNullableWithAggregatesFilter<"locations"> | number | null
 }
 
 export type locationsCreateInput = {
@@ -275,9 +313,12 @@ export type locationsCreateInput = {
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   harvest_records?: Prisma.harvest_recordsCreateNestedManyWithoutLocationInput
   maintenance_records?: Prisma.maintenance_recordsCreateNestedManyWithoutLocationInput
   ispo_documents?: Prisma.ispo_documentsCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsCreateNestedManyWithoutLocationInput
+  estate_location?: Prisma.estate_locationsCreateNestedOneWithoutLocationsInput
 }
 
 export type locationsUncheckedCreateInput = {
@@ -286,9 +327,12 @@ export type locationsUncheckedCreateInput = {
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: number | null
   harvest_records?: Prisma.harvest_recordsUncheckedCreateNestedManyWithoutLocationInput
   maintenance_records?: Prisma.maintenance_recordsUncheckedCreateNestedManyWithoutLocationInput
   ispo_documents?: Prisma.ispo_documentsUncheckedCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type locationsUpdateInput = {
@@ -296,9 +340,12 @@ export type locationsUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   harvest_records?: Prisma.harvest_recordsUpdateManyWithoutLocationNestedInput
   maintenance_records?: Prisma.maintenance_recordsUpdateManyWithoutLocationNestedInput
   ispo_documents?: Prisma.ispo_documentsUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUpdateManyWithoutLocationNestedInput
+  estate_location?: Prisma.estate_locationsUpdateOneWithoutLocationsNestedInput
 }
 
 export type locationsUncheckedUpdateInput = {
@@ -307,9 +354,12 @@ export type locationsUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   harvest_records?: Prisma.harvest_recordsUncheckedUpdateManyWithoutLocationNestedInput
   maintenance_records?: Prisma.maintenance_recordsUncheckedUpdateManyWithoutLocationNestedInput
   ispo_documents?: Prisma.ispo_documentsUncheckedUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type locationsCreateManyInput = {
@@ -318,6 +368,8 @@ export type locationsCreateManyInput = {
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: number | null
 }
 
 export type locationsUpdateManyMutationInput = {
@@ -325,6 +377,7 @@ export type locationsUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type locationsUncheckedUpdateManyInput = {
@@ -333,6 +386,8 @@ export type locationsUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type locationsCountOrderByAggregateInput = {
@@ -341,10 +396,14 @@ export type locationsCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   geojson?: Prisma.SortOrder
+  harvest_cost_rate?: Prisma.SortOrder
+  estate_location_id?: Prisma.SortOrder
 }
 
 export type locationsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  harvest_cost_rate?: Prisma.SortOrder
+  estate_location_id?: Prisma.SortOrder
 }
 
 export type locationsMaxOrderByAggregateInput = {
@@ -353,6 +412,8 @@ export type locationsMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   geojson?: Prisma.SortOrder
+  harvest_cost_rate?: Prisma.SortOrder
+  estate_location_id?: Prisma.SortOrder
 }
 
 export type locationsMinOrderByAggregateInput = {
@@ -361,10 +422,24 @@ export type locationsMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   geojson?: Prisma.SortOrder
+  harvest_cost_rate?: Prisma.SortOrder
+  estate_location_id?: Prisma.SortOrder
 }
 
 export type locationsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  harvest_cost_rate?: Prisma.SortOrder
+  estate_location_id?: Prisma.SortOrder
+}
+
+export type LocationsListRelationFilter = {
+  every?: Prisma.locationsWhereInput
+  some?: Prisma.locationsWhereInput
+  none?: Prisma.locationsWhereInput
+}
+
+export type locationsOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type LocationsScalarRelationFilter = {
@@ -380,12 +455,70 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type locationsCreateNestedManyWithoutEstate_locationInput = {
+  create?: Prisma.XOR<Prisma.locationsCreateWithoutEstate_locationInput, Prisma.locationsUncheckedCreateWithoutEstate_locationInput> | Prisma.locationsCreateWithoutEstate_locationInput[] | Prisma.locationsUncheckedCreateWithoutEstate_locationInput[]
+  connectOrCreate?: Prisma.locationsCreateOrConnectWithoutEstate_locationInput | Prisma.locationsCreateOrConnectWithoutEstate_locationInput[]
+  createMany?: Prisma.locationsCreateManyEstate_locationInputEnvelope
+  connect?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+}
+
+export type locationsUncheckedCreateNestedManyWithoutEstate_locationInput = {
+  create?: Prisma.XOR<Prisma.locationsCreateWithoutEstate_locationInput, Prisma.locationsUncheckedCreateWithoutEstate_locationInput> | Prisma.locationsCreateWithoutEstate_locationInput[] | Prisma.locationsUncheckedCreateWithoutEstate_locationInput[]
+  connectOrCreate?: Prisma.locationsCreateOrConnectWithoutEstate_locationInput | Prisma.locationsCreateOrConnectWithoutEstate_locationInput[]
+  createMany?: Prisma.locationsCreateManyEstate_locationInputEnvelope
+  connect?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+}
+
+export type locationsUpdateManyWithoutEstate_locationNestedInput = {
+  create?: Prisma.XOR<Prisma.locationsCreateWithoutEstate_locationInput, Prisma.locationsUncheckedCreateWithoutEstate_locationInput> | Prisma.locationsCreateWithoutEstate_locationInput[] | Prisma.locationsUncheckedCreateWithoutEstate_locationInput[]
+  connectOrCreate?: Prisma.locationsCreateOrConnectWithoutEstate_locationInput | Prisma.locationsCreateOrConnectWithoutEstate_locationInput[]
+  upsert?: Prisma.locationsUpsertWithWhereUniqueWithoutEstate_locationInput | Prisma.locationsUpsertWithWhereUniqueWithoutEstate_locationInput[]
+  createMany?: Prisma.locationsCreateManyEstate_locationInputEnvelope
+  set?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+  disconnect?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+  delete?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+  connect?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+  update?: Prisma.locationsUpdateWithWhereUniqueWithoutEstate_locationInput | Prisma.locationsUpdateWithWhereUniqueWithoutEstate_locationInput[]
+  updateMany?: Prisma.locationsUpdateManyWithWhereWithoutEstate_locationInput | Prisma.locationsUpdateManyWithWhereWithoutEstate_locationInput[]
+  deleteMany?: Prisma.locationsScalarWhereInput | Prisma.locationsScalarWhereInput[]
+}
+
+export type locationsUncheckedUpdateManyWithoutEstate_locationNestedInput = {
+  create?: Prisma.XOR<Prisma.locationsCreateWithoutEstate_locationInput, Prisma.locationsUncheckedCreateWithoutEstate_locationInput> | Prisma.locationsCreateWithoutEstate_locationInput[] | Prisma.locationsUncheckedCreateWithoutEstate_locationInput[]
+  connectOrCreate?: Prisma.locationsCreateOrConnectWithoutEstate_locationInput | Prisma.locationsCreateOrConnectWithoutEstate_locationInput[]
+  upsert?: Prisma.locationsUpsertWithWhereUniqueWithoutEstate_locationInput | Prisma.locationsUpsertWithWhereUniqueWithoutEstate_locationInput[]
+  createMany?: Prisma.locationsCreateManyEstate_locationInputEnvelope
+  set?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+  disconnect?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+  delete?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+  connect?: Prisma.locationsWhereUniqueInput | Prisma.locationsWhereUniqueInput[]
+  update?: Prisma.locationsUpdateWithWhereUniqueWithoutEstate_locationInput | Prisma.locationsUpdateWithWhereUniqueWithoutEstate_locationInput[]
+  updateMany?: Prisma.locationsUpdateManyWithWhereWithoutEstate_locationInput | Prisma.locationsUpdateManyWithWhereWithoutEstate_locationInput[]
+  deleteMany?: Prisma.locationsScalarWhereInput | Prisma.locationsScalarWhereInput[]
 }
 
 export type locationsCreateNestedOneWithoutHarvest_recordsInput = {
@@ -430,13 +563,94 @@ export type locationsUpdateOneRequiredWithoutIspo_documentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.locationsUpdateToOneWithWhereWithoutIspo_documentsInput, Prisma.locationsUpdateWithoutIspo_documentsInput>, Prisma.locationsUncheckedUpdateWithoutIspo_documentsInput>
 }
 
+export type locationsCreateNestedOneWithoutHarvest_cost_recap_itemsInput = {
+  create?: Prisma.XOR<Prisma.locationsCreateWithoutHarvest_cost_recap_itemsInput, Prisma.locationsUncheckedCreateWithoutHarvest_cost_recap_itemsInput>
+  connectOrCreate?: Prisma.locationsCreateOrConnectWithoutHarvest_cost_recap_itemsInput
+  connect?: Prisma.locationsWhereUniqueInput
+}
+
+export type locationsUpdateOneRequiredWithoutHarvest_cost_recap_itemsNestedInput = {
+  create?: Prisma.XOR<Prisma.locationsCreateWithoutHarvest_cost_recap_itemsInput, Prisma.locationsUncheckedCreateWithoutHarvest_cost_recap_itemsInput>
+  connectOrCreate?: Prisma.locationsCreateOrConnectWithoutHarvest_cost_recap_itemsInput
+  upsert?: Prisma.locationsUpsertWithoutHarvest_cost_recap_itemsInput
+  connect?: Prisma.locationsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.locationsUpdateToOneWithWhereWithoutHarvest_cost_recap_itemsInput, Prisma.locationsUpdateWithoutHarvest_cost_recap_itemsInput>, Prisma.locationsUncheckedUpdateWithoutHarvest_cost_recap_itemsInput>
+}
+
+export type locationsCreateWithoutEstate_locationInput = {
+  name: string
+  description?: string | null
+  created_at?: string
+  geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  harvest_records?: Prisma.harvest_recordsCreateNestedManyWithoutLocationInput
+  maintenance_records?: Prisma.maintenance_recordsCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsCreateNestedManyWithoutLocationInput
+}
+
+export type locationsUncheckedCreateWithoutEstate_locationInput = {
+  id?: number
+  name: string
+  description?: string | null
+  created_at?: string
+  geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  harvest_records?: Prisma.harvest_recordsUncheckedCreateNestedManyWithoutLocationInput
+  maintenance_records?: Prisma.maintenance_recordsUncheckedCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type locationsCreateOrConnectWithoutEstate_locationInput = {
+  where: Prisma.locationsWhereUniqueInput
+  create: Prisma.XOR<Prisma.locationsCreateWithoutEstate_locationInput, Prisma.locationsUncheckedCreateWithoutEstate_locationInput>
+}
+
+export type locationsCreateManyEstate_locationInputEnvelope = {
+  data: Prisma.locationsCreateManyEstate_locationInput | Prisma.locationsCreateManyEstate_locationInput[]
+  skipDuplicates?: boolean
+}
+
+export type locationsUpsertWithWhereUniqueWithoutEstate_locationInput = {
+  where: Prisma.locationsWhereUniqueInput
+  update: Prisma.XOR<Prisma.locationsUpdateWithoutEstate_locationInput, Prisma.locationsUncheckedUpdateWithoutEstate_locationInput>
+  create: Prisma.XOR<Prisma.locationsCreateWithoutEstate_locationInput, Prisma.locationsUncheckedCreateWithoutEstate_locationInput>
+}
+
+export type locationsUpdateWithWhereUniqueWithoutEstate_locationInput = {
+  where: Prisma.locationsWhereUniqueInput
+  data: Prisma.XOR<Prisma.locationsUpdateWithoutEstate_locationInput, Prisma.locationsUncheckedUpdateWithoutEstate_locationInput>
+}
+
+export type locationsUpdateManyWithWhereWithoutEstate_locationInput = {
+  where: Prisma.locationsScalarWhereInput
+  data: Prisma.XOR<Prisma.locationsUpdateManyMutationInput, Prisma.locationsUncheckedUpdateManyWithoutEstate_locationInput>
+}
+
+export type locationsScalarWhereInput = {
+  AND?: Prisma.locationsScalarWhereInput | Prisma.locationsScalarWhereInput[]
+  OR?: Prisma.locationsScalarWhereInput[]
+  NOT?: Prisma.locationsScalarWhereInput | Prisma.locationsScalarWhereInput[]
+  id?: Prisma.IntFilter<"locations"> | number
+  name?: Prisma.StringFilter<"locations"> | string
+  description?: Prisma.StringNullableFilter<"locations"> | string | null
+  created_at?: Prisma.StringFilter<"locations"> | string
+  geojson?: Prisma.StringNullableFilter<"locations"> | string | null
+  harvest_cost_rate?: Prisma.DecimalFilter<"locations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.IntNullableFilter<"locations"> | number | null
+}
+
 export type locationsCreateWithoutHarvest_recordsInput = {
   name: string
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   maintenance_records?: Prisma.maintenance_recordsCreateNestedManyWithoutLocationInput
   ispo_documents?: Prisma.ispo_documentsCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsCreateNestedManyWithoutLocationInput
+  estate_location?: Prisma.estate_locationsCreateNestedOneWithoutLocationsInput
 }
 
 export type locationsUncheckedCreateWithoutHarvest_recordsInput = {
@@ -445,8 +659,11 @@ export type locationsUncheckedCreateWithoutHarvest_recordsInput = {
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: number | null
   maintenance_records?: Prisma.maintenance_recordsUncheckedCreateNestedManyWithoutLocationInput
   ispo_documents?: Prisma.ispo_documentsUncheckedCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type locationsCreateOrConnectWithoutHarvest_recordsInput = {
@@ -470,8 +687,11 @@ export type locationsUpdateWithoutHarvest_recordsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   maintenance_records?: Prisma.maintenance_recordsUpdateManyWithoutLocationNestedInput
   ispo_documents?: Prisma.ispo_documentsUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUpdateManyWithoutLocationNestedInput
+  estate_location?: Prisma.estate_locationsUpdateOneWithoutLocationsNestedInput
 }
 
 export type locationsUncheckedUpdateWithoutHarvest_recordsInput = {
@@ -480,8 +700,11 @@ export type locationsUncheckedUpdateWithoutHarvest_recordsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maintenance_records?: Prisma.maintenance_recordsUncheckedUpdateManyWithoutLocationNestedInput
   ispo_documents?: Prisma.ispo_documentsUncheckedUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type locationsCreateWithoutMaintenance_recordsInput = {
@@ -489,8 +712,11 @@ export type locationsCreateWithoutMaintenance_recordsInput = {
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   harvest_records?: Prisma.harvest_recordsCreateNestedManyWithoutLocationInput
   ispo_documents?: Prisma.ispo_documentsCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsCreateNestedManyWithoutLocationInput
+  estate_location?: Prisma.estate_locationsCreateNestedOneWithoutLocationsInput
 }
 
 export type locationsUncheckedCreateWithoutMaintenance_recordsInput = {
@@ -499,8 +725,11 @@ export type locationsUncheckedCreateWithoutMaintenance_recordsInput = {
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: number | null
   harvest_records?: Prisma.harvest_recordsUncheckedCreateNestedManyWithoutLocationInput
   ispo_documents?: Prisma.ispo_documentsUncheckedCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type locationsCreateOrConnectWithoutMaintenance_recordsInput = {
@@ -524,8 +753,11 @@ export type locationsUpdateWithoutMaintenance_recordsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   harvest_records?: Prisma.harvest_recordsUpdateManyWithoutLocationNestedInput
   ispo_documents?: Prisma.ispo_documentsUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUpdateManyWithoutLocationNestedInput
+  estate_location?: Prisma.estate_locationsUpdateOneWithoutLocationsNestedInput
 }
 
 export type locationsUncheckedUpdateWithoutMaintenance_recordsInput = {
@@ -534,8 +766,11 @@ export type locationsUncheckedUpdateWithoutMaintenance_recordsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   harvest_records?: Prisma.harvest_recordsUncheckedUpdateManyWithoutLocationNestedInput
   ispo_documents?: Prisma.ispo_documentsUncheckedUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type locationsCreateWithoutIspo_documentsInput = {
@@ -543,8 +778,11 @@ export type locationsCreateWithoutIspo_documentsInput = {
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   harvest_records?: Prisma.harvest_recordsCreateNestedManyWithoutLocationInput
   maintenance_records?: Prisma.maintenance_recordsCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsCreateNestedManyWithoutLocationInput
+  estate_location?: Prisma.estate_locationsCreateNestedOneWithoutLocationsInput
 }
 
 export type locationsUncheckedCreateWithoutIspo_documentsInput = {
@@ -553,8 +791,11 @@ export type locationsUncheckedCreateWithoutIspo_documentsInput = {
   description?: string | null
   created_at?: string
   geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: number | null
   harvest_records?: Prisma.harvest_recordsUncheckedCreateNestedManyWithoutLocationInput
   maintenance_records?: Prisma.maintenance_recordsUncheckedCreateNestedManyWithoutLocationInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type locationsCreateOrConnectWithoutIspo_documentsInput = {
@@ -578,8 +819,11 @@ export type locationsUpdateWithoutIspo_documentsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   harvest_records?: Prisma.harvest_recordsUpdateManyWithoutLocationNestedInput
   maintenance_records?: Prisma.maintenance_recordsUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUpdateManyWithoutLocationNestedInput
+  estate_location?: Prisma.estate_locationsUpdateOneWithoutLocationsNestedInput
 }
 
 export type locationsUncheckedUpdateWithoutIspo_documentsInput = {
@@ -588,8 +832,120 @@ export type locationsUncheckedUpdateWithoutIspo_documentsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.StringFieldUpdateOperationsInput | string
   geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   harvest_records?: Prisma.harvest_recordsUncheckedUpdateManyWithoutLocationNestedInput
   maintenance_records?: Prisma.maintenance_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type locationsCreateWithoutHarvest_cost_recap_itemsInput = {
+  name: string
+  description?: string | null
+  created_at?: string
+  geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  harvest_records?: Prisma.harvest_recordsCreateNestedManyWithoutLocationInput
+  maintenance_records?: Prisma.maintenance_recordsCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsCreateNestedManyWithoutLocationInput
+  estate_location?: Prisma.estate_locationsCreateNestedOneWithoutLocationsInput
+}
+
+export type locationsUncheckedCreateWithoutHarvest_cost_recap_itemsInput = {
+  id?: number
+  name: string
+  description?: string | null
+  created_at?: string
+  geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: number | null
+  harvest_records?: Prisma.harvest_recordsUncheckedCreateNestedManyWithoutLocationInput
+  maintenance_records?: Prisma.maintenance_recordsUncheckedCreateNestedManyWithoutLocationInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type locationsCreateOrConnectWithoutHarvest_cost_recap_itemsInput = {
+  where: Prisma.locationsWhereUniqueInput
+  create: Prisma.XOR<Prisma.locationsCreateWithoutHarvest_cost_recap_itemsInput, Prisma.locationsUncheckedCreateWithoutHarvest_cost_recap_itemsInput>
+}
+
+export type locationsUpsertWithoutHarvest_cost_recap_itemsInput = {
+  update: Prisma.XOR<Prisma.locationsUpdateWithoutHarvest_cost_recap_itemsInput, Prisma.locationsUncheckedUpdateWithoutHarvest_cost_recap_itemsInput>
+  create: Prisma.XOR<Prisma.locationsCreateWithoutHarvest_cost_recap_itemsInput, Prisma.locationsUncheckedCreateWithoutHarvest_cost_recap_itemsInput>
+  where?: Prisma.locationsWhereInput
+}
+
+export type locationsUpdateToOneWithWhereWithoutHarvest_cost_recap_itemsInput = {
+  where?: Prisma.locationsWhereInput
+  data: Prisma.XOR<Prisma.locationsUpdateWithoutHarvest_cost_recap_itemsInput, Prisma.locationsUncheckedUpdateWithoutHarvest_cost_recap_itemsInput>
+}
+
+export type locationsUpdateWithoutHarvest_cost_recap_itemsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harvest_records?: Prisma.harvest_recordsUpdateManyWithoutLocationNestedInput
+  maintenance_records?: Prisma.maintenance_recordsUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUpdateManyWithoutLocationNestedInput
+  estate_location?: Prisma.estate_locationsUpdateOneWithoutLocationsNestedInput
+}
+
+export type locationsUncheckedUpdateWithoutHarvest_cost_recap_itemsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  estate_location_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  harvest_records?: Prisma.harvest_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  maintenance_records?: Prisma.maintenance_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type locationsCreateManyEstate_locationInput = {
+  id?: number
+  name: string
+  description?: string | null
+  created_at?: string
+  geojson?: string | null
+  harvest_cost_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type locationsUpdateWithoutEstate_locationInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harvest_records?: Prisma.harvest_recordsUpdateManyWithoutLocationNestedInput
+  maintenance_records?: Prisma.maintenance_recordsUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUpdateManyWithoutLocationNestedInput
+}
+
+export type locationsUncheckedUpdateWithoutEstate_locationInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  harvest_records?: Prisma.harvest_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  maintenance_records?: Prisma.maintenance_recordsUncheckedUpdateManyWithoutLocationNestedInput
+  ispo_documents?: Prisma.ispo_documentsUncheckedUpdateManyWithoutLocationNestedInput
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type locationsUncheckedUpdateManyWithoutEstate_locationInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  geojson?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  harvest_cost_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 
@@ -601,12 +957,14 @@ export type LocationsCountOutputType = {
   harvest_records: number
   maintenance_records: number
   ispo_documents: number
+  harvest_cost_recap_items: number
 }
 
 export type LocationsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   harvest_records?: boolean | LocationsCountOutputTypeCountHarvest_recordsArgs
   maintenance_records?: boolean | LocationsCountOutputTypeCountMaintenance_recordsArgs
   ispo_documents?: boolean | LocationsCountOutputTypeCountIspo_documentsArgs
+  harvest_cost_recap_items?: boolean | LocationsCountOutputTypeCountHarvest_cost_recap_itemsArgs
 }
 
 /**
@@ -640,6 +998,13 @@ export type LocationsCountOutputTypeCountIspo_documentsArgs<ExtArgs extends runt
   where?: Prisma.ispo_documentsWhereInput
 }
 
+/**
+ * LocationsCountOutputType without action
+ */
+export type LocationsCountOutputTypeCountHarvest_cost_recap_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.harvest_cost_recap_itemsWhereInput
+}
+
 
 export type locationsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -647,9 +1012,13 @@ export type locationsSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   description?: boolean
   created_at?: boolean
   geojson?: boolean
+  harvest_cost_rate?: boolean
+  estate_location_id?: boolean
   harvest_records?: boolean | Prisma.locations$harvest_recordsArgs<ExtArgs>
   maintenance_records?: boolean | Prisma.locations$maintenance_recordsArgs<ExtArgs>
   ispo_documents?: boolean | Prisma.locations$ispo_documentsArgs<ExtArgs>
+  harvest_cost_recap_items?: boolean | Prisma.locations$harvest_cost_recap_itemsArgs<ExtArgs>
+  estate_location?: boolean | Prisma.locations$estate_locationArgs<ExtArgs>
   _count?: boolean | Prisma.LocationsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["locations"]>
 
@@ -659,6 +1028,9 @@ export type locationsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   description?: boolean
   created_at?: boolean
   geojson?: boolean
+  harvest_cost_rate?: boolean
+  estate_location_id?: boolean
+  estate_location?: boolean | Prisma.locations$estate_locationArgs<ExtArgs>
 }, ExtArgs["result"]["locations"]>
 
 export type locationsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -667,6 +1039,9 @@ export type locationsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   description?: boolean
   created_at?: boolean
   geojson?: boolean
+  harvest_cost_rate?: boolean
+  estate_location_id?: boolean
+  estate_location?: boolean | Prisma.locations$estate_locationArgs<ExtArgs>
 }, ExtArgs["result"]["locations"]>
 
 export type locationsSelectScalar = {
@@ -675,17 +1050,25 @@ export type locationsSelectScalar = {
   description?: boolean
   created_at?: boolean
   geojson?: boolean
+  harvest_cost_rate?: boolean
+  estate_location_id?: boolean
 }
 
-export type locationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "created_at" | "geojson", ExtArgs["result"]["locations"]>
+export type locationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "created_at" | "geojson" | "harvest_cost_rate" | "estate_location_id", ExtArgs["result"]["locations"]>
 export type locationsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   harvest_records?: boolean | Prisma.locations$harvest_recordsArgs<ExtArgs>
   maintenance_records?: boolean | Prisma.locations$maintenance_recordsArgs<ExtArgs>
   ispo_documents?: boolean | Prisma.locations$ispo_documentsArgs<ExtArgs>
+  harvest_cost_recap_items?: boolean | Prisma.locations$harvest_cost_recap_itemsArgs<ExtArgs>
+  estate_location?: boolean | Prisma.locations$estate_locationArgs<ExtArgs>
   _count?: boolean | Prisma.LocationsCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type locationsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type locationsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type locationsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  estate_location?: boolean | Prisma.locations$estate_locationArgs<ExtArgs>
+}
+export type locationsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  estate_location?: boolean | Prisma.locations$estate_locationArgs<ExtArgs>
+}
 
 export type $locationsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "locations"
@@ -693,6 +1076,8 @@ export type $locationsPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     harvest_records: Prisma.$harvest_recordsPayload<ExtArgs>[]
     maintenance_records: Prisma.$maintenance_recordsPayload<ExtArgs>[]
     ispo_documents: Prisma.$ispo_documentsPayload<ExtArgs>[]
+    harvest_cost_recap_items: Prisma.$harvest_cost_recap_itemsPayload<ExtArgs>[]
+    estate_location: Prisma.$estate_locationsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -700,6 +1085,8 @@ export type $locationsPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     description: string | null
     created_at: string
     geojson: string | null
+    harvest_cost_rate: runtime.Decimal
+    estate_location_id: number | null
   }, ExtArgs["result"]["locations"]>
   composites: {}
 }
@@ -1097,6 +1484,8 @@ export interface Prisma__locationsClient<T, Null = never, ExtArgs extends runtim
   harvest_records<T extends Prisma.locations$harvest_recordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locations$harvest_recordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$harvest_recordsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   maintenance_records<T extends Prisma.locations$maintenance_recordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locations$maintenance_recordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$maintenance_recordsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ispo_documents<T extends Prisma.locations$ispo_documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locations$ispo_documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ispo_documentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  harvest_cost_recap_items<T extends Prisma.locations$harvest_cost_recap_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locations$harvest_cost_recap_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$harvest_cost_recap_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  estate_location<T extends Prisma.locations$estate_locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locations$estate_locationArgs<ExtArgs>>): Prisma.Prisma__estate_locationsClient<runtime.Types.Result.GetResult<Prisma.$estate_locationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1131,6 +1520,8 @@ export interface locationsFieldRefs {
   readonly description: Prisma.FieldRef<"locations", 'String'>
   readonly created_at: Prisma.FieldRef<"locations", 'String'>
   readonly geojson: Prisma.FieldRef<"locations", 'String'>
+  readonly harvest_cost_rate: Prisma.FieldRef<"locations", 'Decimal'>
+  readonly estate_location_id: Prisma.FieldRef<"locations", 'Int'>
 }
     
 
@@ -1385,6 +1776,10 @@ export type locationsCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    */
   data: Prisma.locationsCreateManyInput | Prisma.locationsCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.locationsIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1455,6 +1850,10 @@ export type locationsUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many locations to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.locationsIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1593,6 +1992,49 @@ export type locations$ispo_documentsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.Ispo_documentsScalarFieldEnum | Prisma.Ispo_documentsScalarFieldEnum[]
+}
+
+/**
+ * locations.harvest_cost_recap_items
+ */
+export type locations$harvest_cost_recap_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the harvest_cost_recap_items
+   */
+  select?: Prisma.harvest_cost_recap_itemsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the harvest_cost_recap_items
+   */
+  omit?: Prisma.harvest_cost_recap_itemsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.harvest_cost_recap_itemsInclude<ExtArgs> | null
+  where?: Prisma.harvest_cost_recap_itemsWhereInput
+  orderBy?: Prisma.harvest_cost_recap_itemsOrderByWithRelationInput | Prisma.harvest_cost_recap_itemsOrderByWithRelationInput[]
+  cursor?: Prisma.harvest_cost_recap_itemsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Harvest_cost_recap_itemsScalarFieldEnum | Prisma.Harvest_cost_recap_itemsScalarFieldEnum[]
+}
+
+/**
+ * locations.estate_location
+ */
+export type locations$estate_locationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the estate_locations
+   */
+  select?: Prisma.estate_locationsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the estate_locations
+   */
+  omit?: Prisma.estate_locationsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.estate_locationsInclude<ExtArgs> | null
+  where?: Prisma.estate_locationsWhereInput
 }
 
 /**

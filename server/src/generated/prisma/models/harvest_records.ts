@@ -290,6 +290,7 @@ export type harvest_recordsWhereInput = {
   total_price?: Prisma.DecimalNullableFilter<"harvest_records"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   harvester?: Prisma.XOR<Prisma.HarvestersNullableScalarRelationFilter, Prisma.harvestersWhereInput> | null
   location?: Prisma.XOR<Prisma.LocationsScalarRelationFilter, Prisma.locationsWhereInput>
+  harvest_cost_recap_item?: Prisma.XOR<Prisma.Harvest_cost_recap_itemsNullableScalarRelationFilter, Prisma.harvest_cost_recap_itemsWhereInput> | null
 }
 
 export type harvest_recordsOrderByWithRelationInput = {
@@ -306,6 +307,7 @@ export type harvest_recordsOrderByWithRelationInput = {
   total_price?: Prisma.SortOrderInput | Prisma.SortOrder
   harvester?: Prisma.harvestersOrderByWithRelationInput
   location?: Prisma.locationsOrderByWithRelationInput
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsOrderByWithRelationInput
 }
 
 export type harvest_recordsWhereUniqueInput = Prisma.AtLeast<{
@@ -325,6 +327,7 @@ export type harvest_recordsWhereUniqueInput = Prisma.AtLeast<{
   total_price?: Prisma.DecimalNullableFilter<"harvest_records"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   harvester?: Prisma.XOR<Prisma.HarvestersNullableScalarRelationFilter, Prisma.harvestersWhereInput> | null
   location?: Prisma.XOR<Prisma.LocationsScalarRelationFilter, Prisma.locationsWhereInput>
+  harvest_cost_recap_item?: Prisma.XOR<Prisma.Harvest_cost_recap_itemsNullableScalarRelationFilter, Prisma.harvest_cost_recap_itemsWhereInput> | null
 }, "id">
 
 export type harvest_recordsOrderByWithAggregationInput = {
@@ -374,6 +377,7 @@ export type harvest_recordsCreateInput = {
   total_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   harvester?: Prisma.harvestersCreateNestedOneWithoutHarvest_recordsInput
   location: Prisma.locationsCreateNestedOneWithoutHarvest_recordsInput
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsCreateNestedOneWithoutHarvest_recordInput
 }
 
 export type harvest_recordsUncheckedCreateInput = {
@@ -388,6 +392,7 @@ export type harvest_recordsUncheckedCreateInput = {
   updated_at?: Date | string
   price_per_kg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUncheckedCreateNestedOneWithoutHarvest_recordInput
 }
 
 export type harvest_recordsUpdateInput = {
@@ -401,6 +406,7 @@ export type harvest_recordsUpdateInput = {
   total_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   harvester?: Prisma.harvestersUpdateOneWithoutHarvest_recordsNestedInput
   location?: Prisma.locationsUpdateOneRequiredWithoutHarvest_recordsNestedInput
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUpdateOneWithoutHarvest_recordNestedInput
 }
 
 export type harvest_recordsUncheckedUpdateInput = {
@@ -415,6 +421,7 @@ export type harvest_recordsUncheckedUpdateInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price_per_kg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUncheckedUpdateOneWithoutHarvest_recordNestedInput
 }
 
 export type harvest_recordsCreateManyInput = {
@@ -528,6 +535,11 @@ export type harvest_recordsSumOrderByAggregateInput = {
   total_price?: Prisma.SortOrder
 }
 
+export type Harvest_recordsScalarRelationFilter = {
+  is?: Prisma.harvest_recordsWhereInput
+  isNot?: Prisma.harvest_recordsWhereInput
+}
+
 export type harvest_recordsCreateNestedManyWithoutLocationInput = {
   create?: Prisma.XOR<Prisma.harvest_recordsCreateWithoutLocationInput, Prisma.harvest_recordsUncheckedCreateWithoutLocationInput> | Prisma.harvest_recordsCreateWithoutLocationInput[] | Prisma.harvest_recordsUncheckedCreateWithoutLocationInput[]
   connectOrCreate?: Prisma.harvest_recordsCreateOrConnectWithoutLocationInput | Prisma.harvest_recordsCreateOrConnectWithoutLocationInput[]
@@ -620,10 +632,6 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type NullableDecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -632,12 +640,18 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type harvest_recordsCreateNestedOneWithoutHarvest_cost_recap_itemInput = {
+  create?: Prisma.XOR<Prisma.harvest_recordsCreateWithoutHarvest_cost_recap_itemInput, Prisma.harvest_recordsUncheckedCreateWithoutHarvest_cost_recap_itemInput>
+  connectOrCreate?: Prisma.harvest_recordsCreateOrConnectWithoutHarvest_cost_recap_itemInput
+  connect?: Prisma.harvest_recordsWhereUniqueInput
+}
+
+export type harvest_recordsUpdateOneRequiredWithoutHarvest_cost_recap_itemNestedInput = {
+  create?: Prisma.XOR<Prisma.harvest_recordsCreateWithoutHarvest_cost_recap_itemInput, Prisma.harvest_recordsUncheckedCreateWithoutHarvest_cost_recap_itemInput>
+  connectOrCreate?: Prisma.harvest_recordsCreateOrConnectWithoutHarvest_cost_recap_itemInput
+  upsert?: Prisma.harvest_recordsUpsertWithoutHarvest_cost_recap_itemInput
+  connect?: Prisma.harvest_recordsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.harvest_recordsUpdateToOneWithWhereWithoutHarvest_cost_recap_itemInput, Prisma.harvest_recordsUpdateWithoutHarvest_cost_recap_itemInput>, Prisma.harvest_recordsUncheckedUpdateWithoutHarvest_cost_recap_itemInput>
 }
 
 export type harvest_recordsCreateWithoutLocationInput = {
@@ -650,6 +664,7 @@ export type harvest_recordsCreateWithoutLocationInput = {
   price_per_kg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   harvester?: Prisma.harvestersCreateNestedOneWithoutHarvest_recordsInput
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsCreateNestedOneWithoutHarvest_recordInput
 }
 
 export type harvest_recordsUncheckedCreateWithoutLocationInput = {
@@ -663,6 +678,7 @@ export type harvest_recordsUncheckedCreateWithoutLocationInput = {
   updated_at?: Date | string
   price_per_kg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUncheckedCreateNestedOneWithoutHarvest_recordInput
 }
 
 export type harvest_recordsCreateOrConnectWithoutLocationInput = {
@@ -718,6 +734,7 @@ export type harvest_recordsCreateWithoutHarvesterInput = {
   price_per_kg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   location: Prisma.locationsCreateNestedOneWithoutHarvest_recordsInput
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsCreateNestedOneWithoutHarvest_recordInput
 }
 
 export type harvest_recordsUncheckedCreateWithoutHarvesterInput = {
@@ -731,6 +748,7 @@ export type harvest_recordsUncheckedCreateWithoutHarvesterInput = {
   updated_at?: Date | string
   price_per_kg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUncheckedCreateNestedOneWithoutHarvest_recordInput
 }
 
 export type harvest_recordsCreateOrConnectWithoutHarvesterInput = {
@@ -759,6 +777,76 @@ export type harvest_recordsUpdateManyWithWhereWithoutHarvesterInput = {
   data: Prisma.XOR<Prisma.harvest_recordsUpdateManyMutationInput, Prisma.harvest_recordsUncheckedUpdateManyWithoutHarvesterInput>
 }
 
+export type harvest_recordsCreateWithoutHarvest_cost_recap_itemInput = {
+  harvest_date: string
+  bunch_count: number
+  total_weight_kg?: number | null
+  notes?: string | null
+  created_at?: string
+  updated_at?: Date | string
+  price_per_kg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  total_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  harvester?: Prisma.harvestersCreateNestedOneWithoutHarvest_recordsInput
+  location: Prisma.locationsCreateNestedOneWithoutHarvest_recordsInput
+}
+
+export type harvest_recordsUncheckedCreateWithoutHarvest_cost_recap_itemInput = {
+  id?: number
+  harvest_date: string
+  location_id: number
+  harvester_id?: number | null
+  bunch_count: number
+  total_weight_kg?: number | null
+  notes?: string | null
+  created_at?: string
+  updated_at?: Date | string
+  price_per_kg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  total_price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type harvest_recordsCreateOrConnectWithoutHarvest_cost_recap_itemInput = {
+  where: Prisma.harvest_recordsWhereUniqueInput
+  create: Prisma.XOR<Prisma.harvest_recordsCreateWithoutHarvest_cost_recap_itemInput, Prisma.harvest_recordsUncheckedCreateWithoutHarvest_cost_recap_itemInput>
+}
+
+export type harvest_recordsUpsertWithoutHarvest_cost_recap_itemInput = {
+  update: Prisma.XOR<Prisma.harvest_recordsUpdateWithoutHarvest_cost_recap_itemInput, Prisma.harvest_recordsUncheckedUpdateWithoutHarvest_cost_recap_itemInput>
+  create: Prisma.XOR<Prisma.harvest_recordsCreateWithoutHarvest_cost_recap_itemInput, Prisma.harvest_recordsUncheckedCreateWithoutHarvest_cost_recap_itemInput>
+  where?: Prisma.harvest_recordsWhereInput
+}
+
+export type harvest_recordsUpdateToOneWithWhereWithoutHarvest_cost_recap_itemInput = {
+  where?: Prisma.harvest_recordsWhereInput
+  data: Prisma.XOR<Prisma.harvest_recordsUpdateWithoutHarvest_cost_recap_itemInput, Prisma.harvest_recordsUncheckedUpdateWithoutHarvest_cost_recap_itemInput>
+}
+
+export type harvest_recordsUpdateWithoutHarvest_cost_recap_itemInput = {
+  harvest_date?: Prisma.StringFieldUpdateOperationsInput | string
+  bunch_count?: Prisma.IntFieldUpdateOperationsInput | number
+  total_weight_kg?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  price_per_kg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  total_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  harvester?: Prisma.harvestersUpdateOneWithoutHarvest_recordsNestedInput
+  location?: Prisma.locationsUpdateOneRequiredWithoutHarvest_recordsNestedInput
+}
+
+export type harvest_recordsUncheckedUpdateWithoutHarvest_cost_recap_itemInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  harvest_date?: Prisma.StringFieldUpdateOperationsInput | string
+  location_id?: Prisma.IntFieldUpdateOperationsInput | number
+  harvester_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bunch_count?: Prisma.IntFieldUpdateOperationsInput | number
+  total_weight_kg?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.StringFieldUpdateOperationsInput | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  price_per_kg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  total_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
 export type harvest_recordsCreateManyLocationInput = {
   id?: number
   harvest_date: string
@@ -782,6 +870,7 @@ export type harvest_recordsUpdateWithoutLocationInput = {
   price_per_kg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   harvester?: Prisma.harvestersUpdateOneWithoutHarvest_recordsNestedInput
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUpdateOneWithoutHarvest_recordNestedInput
 }
 
 export type harvest_recordsUncheckedUpdateWithoutLocationInput = {
@@ -795,6 +884,7 @@ export type harvest_recordsUncheckedUpdateWithoutLocationInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price_per_kg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUncheckedUpdateOneWithoutHarvest_recordNestedInput
 }
 
 export type harvest_recordsUncheckedUpdateManyWithoutLocationInput = {
@@ -833,6 +923,7 @@ export type harvest_recordsUpdateWithoutHarvesterInput = {
   price_per_kg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   location?: Prisma.locationsUpdateOneRequiredWithoutHarvest_recordsNestedInput
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUpdateOneWithoutHarvest_recordNestedInput
 }
 
 export type harvest_recordsUncheckedUpdateWithoutHarvesterInput = {
@@ -846,6 +937,7 @@ export type harvest_recordsUncheckedUpdateWithoutHarvesterInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price_per_kg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  harvest_cost_recap_item?: Prisma.harvest_cost_recap_itemsUncheckedUpdateOneWithoutHarvest_recordNestedInput
 }
 
 export type harvest_recordsUncheckedUpdateManyWithoutHarvesterInput = {
@@ -877,6 +969,7 @@ export type harvest_recordsSelect<ExtArgs extends runtime.Types.Extensions.Inter
   total_price?: boolean
   harvester?: boolean | Prisma.harvest_records$harvesterArgs<ExtArgs>
   location?: boolean | Prisma.locationsDefaultArgs<ExtArgs>
+  harvest_cost_recap_item?: boolean | Prisma.harvest_records$harvest_cost_recap_itemArgs<ExtArgs>
 }, ExtArgs["result"]["harvest_records"]>
 
 export type harvest_recordsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -929,6 +1022,7 @@ export type harvest_recordsOmit<ExtArgs extends runtime.Types.Extensions.Interna
 export type harvest_recordsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   harvester?: boolean | Prisma.harvest_records$harvesterArgs<ExtArgs>
   location?: boolean | Prisma.locationsDefaultArgs<ExtArgs>
+  harvest_cost_recap_item?: boolean | Prisma.harvest_records$harvest_cost_recap_itemArgs<ExtArgs>
 }
 export type harvest_recordsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   harvester?: boolean | Prisma.harvest_records$harvesterArgs<ExtArgs>
@@ -944,6 +1038,7 @@ export type $harvest_recordsPayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {
     harvester: Prisma.$harvestersPayload<ExtArgs> | null
     location: Prisma.$locationsPayload<ExtArgs>
+    harvest_cost_recap_item: Prisma.$harvest_cost_recap_itemsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1353,6 +1448,7 @@ export interface Prisma__harvest_recordsClient<T, Null = never, ExtArgs extends 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   harvester<T extends Prisma.harvest_records$harvesterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.harvest_records$harvesterArgs<ExtArgs>>): Prisma.Prisma__harvestersClient<runtime.Types.Result.GetResult<Prisma.$harvestersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.locationsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.locationsDefaultArgs<ExtArgs>>): Prisma.Prisma__locationsClient<runtime.Types.Result.GetResult<Prisma.$locationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  harvest_cost_recap_item<T extends Prisma.harvest_records$harvest_cost_recap_itemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.harvest_records$harvest_cost_recap_itemArgs<ExtArgs>>): Prisma.Prisma__harvest_cost_recap_itemsClient<runtime.Types.Result.GetResult<Prisma.$harvest_cost_recap_itemsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1810,6 +1906,25 @@ export type harvest_records$harvesterArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.harvestersInclude<ExtArgs> | null
   where?: Prisma.harvestersWhereInput
+}
+
+/**
+ * harvest_records.harvest_cost_recap_item
+ */
+export type harvest_records$harvest_cost_recap_itemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the harvest_cost_recap_items
+   */
+  select?: Prisma.harvest_cost_recap_itemsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the harvest_cost_recap_items
+   */
+  omit?: Prisma.harvest_cost_recap_itemsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.harvest_cost_recap_itemsInclude<ExtArgs> | null
+  where?: Prisma.harvest_cost_recap_itemsWhereInput
 }
 
 /**

@@ -52,11 +52,14 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   locations: 'locations',
+  estate_locations: 'estate_locations',
   harvesters: 'harvesters',
   harvest_records: 'harvest_records',
   maintenance_records: 'maintenance_records',
   ispo_document_types: 'ispo_document_types',
-  ispo_documents: 'ispo_documents'
+  ispo_documents: 'ispo_documents',
+  harvest_cost_recaps: 'harvest_cost_recaps',
+  harvest_cost_recap_items: 'harvest_cost_recap_items'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -80,10 +83,22 @@ export const LocationsScalarFieldEnum = {
   name: 'name',
   description: 'description',
   created_at: 'created_at',
-  geojson: 'geojson'
+  geojson: 'geojson',
+  harvest_cost_rate: 'harvest_cost_rate',
+  estate_location_id: 'estate_location_id'
 } as const
 
 export type LocationsScalarFieldEnum = (typeof LocationsScalarFieldEnum)[keyof typeof LocationsScalarFieldEnum]
+
+
+export const Estate_locationsScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Estate_locationsScalarFieldEnum = (typeof Estate_locationsScalarFieldEnum)[keyof typeof Estate_locationsScalarFieldEnum]
 
 
 export const HarvestersScalarFieldEnum = {
@@ -175,6 +190,42 @@ export const Ispo_documentsScalarFieldEnum = {
 } as const
 
 export type Ispo_documentsScalarFieldEnum = (typeof Ispo_documentsScalarFieldEnum)[keyof typeof Ispo_documentsScalarFieldEnum]
+
+
+export const Harvest_cost_recapsScalarFieldEnum = {
+  id: 'id',
+  period_start: 'period_start',
+  period_end: 'period_end',
+  recipient_name: 'recipient_name',
+  notes: 'notes',
+  total_weight_kg: 'total_weight_kg',
+  total_gross_amount: 'total_gross_amount',
+  total_harvest_cost: 'total_harvest_cost',
+  total_net_amount: 'total_net_amount',
+  payment_status: 'payment_status',
+  payment_date: 'payment_date',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Harvest_cost_recapsScalarFieldEnum = (typeof Harvest_cost_recapsScalarFieldEnum)[keyof typeof Harvest_cost_recapsScalarFieldEnum]
+
+
+export const Harvest_cost_recap_itemsScalarFieldEnum = {
+  id: 'id',
+  recap_id: 'recap_id',
+  harvest_record_id: 'harvest_record_id',
+  location_id: 'location_id',
+  total_weight_kg: 'total_weight_kg',
+  price_per_kg: 'price_per_kg',
+  gross_amount: 'gross_amount',
+  cost_rate_per_kg: 'cost_rate_per_kg',
+  harvest_cost: 'harvest_cost',
+  net_amount: 'net_amount',
+  created_at: 'created_at'
+} as const
+
+export type Harvest_cost_recap_itemsScalarFieldEnum = (typeof Harvest_cost_recap_itemsScalarFieldEnum)[keyof typeof Harvest_cost_recap_itemsScalarFieldEnum]
 
 
 export const SortOrder = {

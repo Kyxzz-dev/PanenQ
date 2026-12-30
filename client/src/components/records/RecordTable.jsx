@@ -1,7 +1,12 @@
-import { ClipboardList, MapPinned, Pencil, Trash2 } from 'lucide-react';
-import { formatDate, formatNumber } from '../../utils/formatters.js';
+import { ClipboardList, MapPinned, Pencil, Trash2 } from "lucide-react";
+import { formatDate, formatNumber } from "../../utils/formatters.js";
 
-export default function RecordTable({ rows, onEdit, onDelete, compact = false }) {
+export default function RecordTable({
+  rows,
+  onEdit,
+  onDelete,
+  compact = false,
+}) {
   if (!rows?.length) {
     return (
       <div className="empty-state">
@@ -24,7 +29,8 @@ export default function RecordTable({ rows, onEdit, onDelete, compact = false })
             <th>PEMANEN</th>
             <th>JUMLAH TANDAN</th>
             <th>BERAT TOTAL</th>
-            <th>HASIL</th>
+            <th>HASIL BRUTO</th>
+            <th>HASIL BERSIH</th>
             {!compact && <th>AKSI</th>}
           </tr>
         </thead>
@@ -34,16 +40,21 @@ export default function RecordTable({ rows, onEdit, onDelete, compact = false })
               <td>
                 <span className="date-cell">{formatDate(r.harvest_date)}</span>
               </td>
+
               <td>
                 <span className="location-cell">
                   <MapPinned size={14} />
                   {r.location_name}
                 </span>
               </td>
+
               <td>{r.harvester_name || <span className="muted">—</span>}</td>
+
               <td>
-                <b>{formatNumber(r.bunch_count)}</b> <small className="muted">tandan</small>
+                <b>{formatNumber(r.bunch_count)}</b>{" "}
+                <small className="muted">tandan</small>
               </td>
+
               <td>
                 {r.total_weight_kg == null ? (
                   <span className="muted">—</span>
@@ -51,13 +62,23 @@ export default function RecordTable({ rows, onEdit, onDelete, compact = false })
                   `${formatNumber(r.total_weight_kg)} kg`
                 )}
               </td>
-               <td>
-                {r.total_weight_kg == null ? (
+
+              <td>
+                {r.total_price == null ? (
                   <span className="muted">—</span>
                 ) : (
-                  `Rp ${formatNumber(r.total_price)} `
+                  `Rp ${formatNumber(r.total_price)}`
                 )}
               </td>
+
+              <td>
+                {r.net_amount == null ? (
+                  <span className="muted">—</span>
+                ) : (
+                  <b>Rp {formatNumber(r.net_amount)}</b>
+                )}
+              </td>
+
               {!compact && (
                 <td>
                   <div className="row-actions">
@@ -68,6 +89,7 @@ export default function RecordTable({ rows, onEdit, onDelete, compact = false })
                     >
                       <Pencil size={15} />
                     </button>
+
                     <button
                       className="icon-btn small danger"
                       title="Hapus"

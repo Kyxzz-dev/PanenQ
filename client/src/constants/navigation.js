@@ -8,6 +8,7 @@ import {
   ListChecks,
   FilePlus2,
   FileBarChart2,
+  HandCoins,
 } from 'lucide-react';
 
 export const navSections = [
@@ -34,12 +35,13 @@ export const navSections = [
     ],
   },
   {
-    title: 'PANEN',
-    items: [
-      { id: 'records', label: 'Catatan Panen', icon: ClipboardList },
-      { id: 'reports', label: 'Laporan Panen', icon: ChartNoAxesCombined },
-    ],
-  },
+  title: 'PANEN',
+  items: [
+    { id: 'records', label: 'Catatan Panen', icon: ClipboardList },
+    { id: 'harvest-cost-recap', label: 'Rekap Ongkos Panen', icon: HandCoins },
+    { id: 'reports', label: 'Laporan Panen', icon: ChartNoAxesCombined },
+  ],
+},
   {
     title: 'PREFERENSI',
     items: [

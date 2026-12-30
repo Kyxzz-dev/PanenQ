@@ -398,11 +398,14 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   locations: 'locations',
+  estate_locations: 'estate_locations',
   harvesters: 'harvesters',
   harvest_records: 'harvest_records',
   maintenance_records: 'maintenance_records',
   ispo_document_types: 'ispo_document_types',
-  ispo_documents: 'ispo_documents'
+  ispo_documents: 'ispo_documents',
+  harvest_cost_recaps: 'harvest_cost_recaps',
+  harvest_cost_recap_items: 'harvest_cost_recap_items'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "locations" | "harvesters" | "harvest_records" | "maintenance_records" | "ispo_document_types" | "ispo_documents"
+    modelProps: "locations" | "estate_locations" | "harvesters" | "harvest_records" | "maintenance_records" | "ispo_document_types" | "ispo_documents" | "harvest_cost_recaps" | "harvest_cost_recap_items"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -493,6 +496,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.locationsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LocationsCountAggregateOutputType> | number
+        }
+      }
+    }
+    estate_locations: {
+      payload: Prisma.$estate_locationsPayload<ExtArgs>
+      fields: Prisma.estate_locationsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.estate_locationsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.estate_locationsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>
+        }
+        findFirst: {
+          args: Prisma.estate_locationsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.estate_locationsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>
+        }
+        findMany: {
+          args: Prisma.estate_locationsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>[]
+        }
+        create: {
+          args: Prisma.estate_locationsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>
+        }
+        createMany: {
+          args: Prisma.estate_locationsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.estate_locationsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>[]
+        }
+        delete: {
+          args: Prisma.estate_locationsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>
+        }
+        update: {
+          args: Prisma.estate_locationsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>
+        }
+        deleteMany: {
+          args: Prisma.estate_locationsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.estate_locationsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.estate_locationsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>[]
+        }
+        upsert: {
+          args: Prisma.estate_locationsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$estate_locationsPayload>
+        }
+        aggregate: {
+          args: Prisma.Estate_locationsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEstate_locations>
+        }
+        groupBy: {
+          args: Prisma.estate_locationsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Estate_locationsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.estate_locationsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Estate_locationsCountAggregateOutputType> | number
         }
       }
     }
@@ -866,6 +943,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    harvest_cost_recaps: {
+      payload: Prisma.$harvest_cost_recapsPayload<ExtArgs>
+      fields: Prisma.harvest_cost_recapsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.harvest_cost_recapsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.harvest_cost_recapsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>
+        }
+        findFirst: {
+          args: Prisma.harvest_cost_recapsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.harvest_cost_recapsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>
+        }
+        findMany: {
+          args: Prisma.harvest_cost_recapsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>[]
+        }
+        create: {
+          args: Prisma.harvest_cost_recapsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>
+        }
+        createMany: {
+          args: Prisma.harvest_cost_recapsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.harvest_cost_recapsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>[]
+        }
+        delete: {
+          args: Prisma.harvest_cost_recapsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>
+        }
+        update: {
+          args: Prisma.harvest_cost_recapsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>
+        }
+        deleteMany: {
+          args: Prisma.harvest_cost_recapsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.harvest_cost_recapsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.harvest_cost_recapsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>[]
+        }
+        upsert: {
+          args: Prisma.harvest_cost_recapsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recapsPayload>
+        }
+        aggregate: {
+          args: Prisma.Harvest_cost_recapsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHarvest_cost_recaps>
+        }
+        groupBy: {
+          args: Prisma.harvest_cost_recapsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Harvest_cost_recapsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.harvest_cost_recapsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Harvest_cost_recapsCountAggregateOutputType> | number
+        }
+      }
+    }
+    harvest_cost_recap_items: {
+      payload: Prisma.$harvest_cost_recap_itemsPayload<ExtArgs>
+      fields: Prisma.harvest_cost_recap_itemsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.harvest_cost_recap_itemsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.harvest_cost_recap_itemsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>
+        }
+        findFirst: {
+          args: Prisma.harvest_cost_recap_itemsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.harvest_cost_recap_itemsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>
+        }
+        findMany: {
+          args: Prisma.harvest_cost_recap_itemsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>[]
+        }
+        create: {
+          args: Prisma.harvest_cost_recap_itemsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>
+        }
+        createMany: {
+          args: Prisma.harvest_cost_recap_itemsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.harvest_cost_recap_itemsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>[]
+        }
+        delete: {
+          args: Prisma.harvest_cost_recap_itemsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>
+        }
+        update: {
+          args: Prisma.harvest_cost_recap_itemsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>
+        }
+        deleteMany: {
+          args: Prisma.harvest_cost_recap_itemsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.harvest_cost_recap_itemsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.harvest_cost_recap_itemsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>[]
+        }
+        upsert: {
+          args: Prisma.harvest_cost_recap_itemsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$harvest_cost_recap_itemsPayload>
+        }
+        aggregate: {
+          args: Prisma.Harvest_cost_recap_itemsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHarvest_cost_recap_items>
+        }
+        groupBy: {
+          args: Prisma.harvest_cost_recap_itemsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Harvest_cost_recap_itemsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.harvest_cost_recap_itemsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Harvest_cost_recap_itemsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -910,10 +1135,22 @@ export const LocationsScalarFieldEnum = {
   name: 'name',
   description: 'description',
   created_at: 'created_at',
-  geojson: 'geojson'
+  geojson: 'geojson',
+  harvest_cost_rate: 'harvest_cost_rate',
+  estate_location_id: 'estate_location_id'
 } as const
 
 export type LocationsScalarFieldEnum = (typeof LocationsScalarFieldEnum)[keyof typeof LocationsScalarFieldEnum]
+
+
+export const Estate_locationsScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Estate_locationsScalarFieldEnum = (typeof Estate_locationsScalarFieldEnum)[keyof typeof Estate_locationsScalarFieldEnum]
 
 
 export const HarvestersScalarFieldEnum = {
@@ -1007,6 +1244,42 @@ export const Ispo_documentsScalarFieldEnum = {
 export type Ispo_documentsScalarFieldEnum = (typeof Ispo_documentsScalarFieldEnum)[keyof typeof Ispo_documentsScalarFieldEnum]
 
 
+export const Harvest_cost_recapsScalarFieldEnum = {
+  id: 'id',
+  period_start: 'period_start',
+  period_end: 'period_end',
+  recipient_name: 'recipient_name',
+  notes: 'notes',
+  total_weight_kg: 'total_weight_kg',
+  total_gross_amount: 'total_gross_amount',
+  total_harvest_cost: 'total_harvest_cost',
+  total_net_amount: 'total_net_amount',
+  payment_status: 'payment_status',
+  payment_date: 'payment_date',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Harvest_cost_recapsScalarFieldEnum = (typeof Harvest_cost_recapsScalarFieldEnum)[keyof typeof Harvest_cost_recapsScalarFieldEnum]
+
+
+export const Harvest_cost_recap_itemsScalarFieldEnum = {
+  id: 'id',
+  recap_id: 'recap_id',
+  harvest_record_id: 'harvest_record_id',
+  location_id: 'location_id',
+  total_weight_kg: 'total_weight_kg',
+  price_per_kg: 'price_per_kg',
+  gross_amount: 'gross_amount',
+  cost_rate_per_kg: 'cost_rate_per_kg',
+  harvest_cost: 'harvest_cost',
+  net_amount: 'net_amount',
+  created_at: 'created_at'
+} as const
+
+export type Harvest_cost_recap_itemsScalarFieldEnum = (typeof Harvest_cost_recap_itemsScalarFieldEnum)[keyof typeof Harvest_cost_recap_itemsScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1066,16 +1339,16 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
- * Reference to a field of type 'Float'
+ * Reference to a field of type 'Decimal'
  */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
     
 
 
 /**
- * Reference to a field of type 'Float[]'
+ * Reference to a field of type 'Decimal[]'
  */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -1094,16 +1367,16 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'Decimal'
+ * Reference to a field of type 'Float'
  */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
 
 
 /**
- * Reference to a field of type 'Decimal[]'
+ * Reference to a field of type 'Float[]'
  */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -1279,11 +1552,14 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   locations?: Prisma.locationsOmit
+  estate_locations?: Prisma.estate_locationsOmit
   harvesters?: Prisma.harvestersOmit
   harvest_records?: Prisma.harvest_recordsOmit
   maintenance_records?: Prisma.maintenance_recordsOmit
   ispo_document_types?: Prisma.ispo_document_typesOmit
   ispo_documents?: Prisma.ispo_documentsOmit
+  harvest_cost_recaps?: Prisma.harvest_cost_recapsOmit
+  harvest_cost_recap_items?: Prisma.harvest_cost_recap_itemsOmit
 }
 
 /* Types for Logging */

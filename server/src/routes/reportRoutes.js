@@ -1,14 +1,9 @@
-
-import { Router } from 'express';
-import db from '../config/database.js';
+import { Router } from "express";
+import db from "../config/database.js";
 
 const router = Router();
 
-const MAINTENANCE_TYPES = [
-  'pemupukan',
-  'penyemprotan',
-  'pruning',
-];
+const MAINTENANCE_TYPES = ["pemupukan", "penyemprotan", "pruning"];
 
 // =====================================================
 // HELPERS
@@ -20,8 +15,7 @@ function isValidDate(value) {
   const date = new Date(`${value}T00:00:00.000Z`);
 
   return (
-    !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
   );
 }
 
@@ -33,7 +27,7 @@ function parsePositiveId(value) {
 function toDateOnly(value) {
   if (!value) return null;
 
-  if (typeof value === 'string') {
+  if (typeof value === "string") {
     return value.slice(0, 10);
   }
 
@@ -48,8 +42,8 @@ function getTodayLocal() {
   const now = new Date();
 
   const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
 }
@@ -57,25 +51,32 @@ function getTodayLocal() {
 function buildMaintenanceWhere(query) {
   const where = {};
 
-  const { startDate, endDate, locationId, maintenanceType, harvesterId, search } = query;
+  const {
+    startDate,
+    endDate,
+    locationId,
+    maintenanceType,
+    harvesterId,
+    search,
+  } = query;
 
   if (startDate && !isValidDate(startDate)) {
-    return { error: 'Format tanggal mulai tidak valid.' };
+    return { error: "Format tanggal mulai tidak valid." };
   }
 
   if (endDate && !isValidDate(endDate)) {
-    return { error: 'Format tanggal akhir tidak valid.' };
+    return { error: "Format tanggal akhir tidak valid." };
   }
 
   if (startDate && endDate && startDate > endDate) {
-    return { error: 'Tanggal mulai tidak boleh melebihi tanggal akhir.' };
+    return { error: "Tanggal mulai tidak boleh melebihi tanggal akhir." };
   }
 
   if (locationId) {
     const id = parsePositiveId(locationId);
 
     if (!id) {
-      return { error: 'ID lokasi tidak valid.' };
+      return { error: "ID lokasi tidak valid." };
     }
 
     where.location_id = id;
@@ -85,7 +86,7 @@ function buildMaintenanceWhere(query) {
     const id = parsePositiveId(harvesterId);
 
     if (!id) {
-      return { error: 'ID pemanen tidak valid.' };
+      return { error: "ID pemanen tidak valid." };
     }
 
     where.harvester_id = id;
@@ -93,7 +94,7 @@ function buildMaintenanceWhere(query) {
 
   if (maintenanceType) {
     if (!MAINTENANCE_TYPES.includes(maintenanceType)) {
-      return { error: 'Jenis perawatan tidak valid.' };
+      return { error: "Jenis perawatan tidak valid." };
     }
 
     where.maintenance_type = maintenanceType;
@@ -117,25 +118,25 @@ function buildMaintenanceWhere(query) {
       {
         material_name: {
           contains: keyword,
-          mode: 'insensitive',
+          mode: "insensitive",
         },
       },
       {
         material_category: {
           contains: keyword,
-          mode: 'insensitive',
+          mode: "insensitive",
         },
       },
       {
         work_type: {
           contains: keyword,
-          mode: 'insensitive',
+          mode: "insensitive",
         },
       },
       {
         notes: {
           contains: keyword,
-          mode: 'insensitive',
+          mode: "insensitive",
         },
       },
       {
@@ -143,7 +144,7 @@ function buildMaintenanceWhere(query) {
           is: {
             name: {
               contains: keyword,
-              mode: 'insensitive',
+              mode: "insensitive",
             },
           },
         },
@@ -153,7 +154,7 @@ function buildMaintenanceWhere(query) {
           is: {
             name: {
               contains: keyword,
-              mode: 'insensitive',
+              mode: "insensitive",
             },
           },
         },
@@ -163,7 +164,6 @@ function buildMaintenanceWhere(query) {
 
   return { where };
 }
-
 
 function formatMaintenanceRow(row) {
   const materialCost = toNumber(row.material_cost);
@@ -196,16 +196,15 @@ function formatMaintenanceRow(row) {
   };
 }
 
-
 function handleError(res, error) {
-  console.error('Report route error:', error);
+  console.error("Report route error:", error);
 
   if (res.headersSent) {
     return;
   }
 
   return res.status(500).json({
-    message: 'Gagal mengambil data laporan.',
+    message: "Gagal mengambil data laporan.",
   });
 }
 
@@ -213,11 +212,11 @@ function handleError(res, error) {
 // DASHBOARD SUMMARY
 // =====================================================
 
-router.get('/dashboard/summary', async (_req, res) => {
+router.get("/dashboard/summary", async (_req, res) => {
   try {
     const today = getTodayLocal();
 
-    const [todayTotals, allTime, recent] = await Promise.all([
+    const [todayTotals, allTime, recent, recapTotals] = await Promise.all([
       db.harvest_records.aggregate({
         where: {
           harvest_date: today,
@@ -245,10 +244,7 @@ router.get('/dashboard/summary', async (_req, res) => {
 
       db.harvest_records.findMany({
         take: 6,
-        orderBy: [
-          { harvest_date: 'desc' },
-          { id: 'desc' },
-        ],
+        orderBy: [{ harvest_date: "desc" }, { id: "desc" }],
         include: {
           location: {
             select: { name: true },
@@ -256,44 +252,68 @@ router.get('/dashboard/summary', async (_req, res) => {
           harvester: {
             select: { name: true },
           },
+          harvest_cost_recap_item: {
+            select: {
+              harvest_cost: true,
+            },
+          },
+        },
+      }),
+      db.harvest_cost_recaps.aggregate({
+        where: {
+          payment_status: {
+            in: ["paid", "unpaid"],
+          },
+        },
+        _sum: {
+          total_harvest_cost: true,
         },
       }),
     ]);
 
-    const formatTotals = (result) => ({
+    const totalHarvestCost = toNumber(recapTotals._sum.total_harvest_cost);
+
+    const formatTotals = (result, isAllTime = false) => ({
       total_bunches: toNumber(result._sum.bunch_count),
       total_weight_kg: toNumber(result._sum.total_weight_kg),
-      total_price: toNumber(result._sum.total_price),
+
+      total_price:
+        toNumber(result._sum.total_price) - (isAllTime ? totalHarvestCost : 0),
+
       total_records: result._count._all,
     });
 
     res.json({
       today: formatTotals(todayTotals),
-      allTime: formatTotals(allTime),
+      allTime: formatTotals(allTime, true),
 
-     recent: recent.map((row) => ({
-  id: Number(row.id),
-  harvest_date: row.harvest_date,
-  bunch_count: row.bunch_count,
+      recent: recent.map((row) => {
+        const totalPrice = toNumber(row.total_price);
 
-  total_weight_kg:
-    row.total_weight_kg == null
-      ? null
-      : Number(row.total_weight_kg),
+        const harvestCost = toNumber(row.harvest_cost_recap_item?.harvest_cost);
+        
+        const netAmount = totalPrice - harvestCost;
+        return {
+          id: Number(row.id),
+          harvest_date: row.harvest_date,
+          bunch_count: row.bunch_count,
 
-  price_per_kg:
-    row.price_per_kg == null
-      ? null
-      : Number(row.price_per_kg),
+          total_weight_kg:
+            row.total_weight_kg == null ? null : Number(row.total_weight_kg),
 
-  total_price:
-    row.total_price == null
-      ? null
-      : Number(row.total_price),
+          price_per_kg:
+            row.price_per_kg == null ? null : Number(row.price_per_kg),
 
-  location_name: row.location?.name ?? null,
-  harvester_name: row.harvester?.name ?? null,
-})),
+          total_price: totalPrice,
+
+          harvest_cost: harvestCost,
+
+          net_amount: netAmount,
+
+          location_name: row.location?.name ?? null,
+          harvester_name: row.harvester?.name ?? null,
+        };
+      }),
     });
   } catch (error) {
     handleError(res, error);
@@ -304,19 +324,19 @@ router.get('/dashboard/summary', async (_req, res) => {
 // HARVEST REPORT
 // =====================================================
 
-router.get('/reports/summary', async (req, res) => {
-  const startDate = req.query.startDate || '2000-01-01';
-  const endDate = req.query.endDate || '2999-12-31';
+router.get("/reports/summary", async (req, res) => {
+  const startDate = req.query.startDate || "2000-01-01";
+  const endDate = req.query.endDate || "2999-12-31";
 
   if (!isValidDate(startDate) || !isValidDate(endDate)) {
     return res.status(400).json({
-      message: 'Format tanggal laporan tidak valid.',
+      message: "Format tanggal laporan tidak valid.",
     });
   }
 
   if (startDate > endDate) {
     return res.status(400).json({
-      message: 'Tanggal mulai tidak boleh melebihi tanggal akhir.',
+      message: "Tanggal mulai tidak boleh melebihi tanggal akhir.",
     });
   }
 
@@ -342,7 +362,7 @@ router.get('/reports/summary', async (req, res) => {
       }),
 
       db.harvest_records.groupBy({
-        by: ['location_id'],
+        by: ["location_id"],
         where,
         _sum: {
           bunch_count: true,
@@ -362,7 +382,7 @@ router.get('/reports/summary', async (req, res) => {
     ]);
 
     const locationMap = new Map(
-      locations.map((location) => [location.id, location.name])
+      locations.map((location) => [location.id, location.name]),
     );
 
     const byLocation = grouped
@@ -396,7 +416,7 @@ router.get('/reports/summary', async (req, res) => {
 // MAINTENANCE REPORT
 // =====================================================
 
-router.get('/reports/maintenance', async (req, res) => {
+router.get("/reports/maintenance", async (req, res) => {
   const { where, error } = buildMaintenanceWhere(req.query);
 
   if (error) {
@@ -406,10 +426,7 @@ router.get('/reports/maintenance', async (req, res) => {
   try {
     const records = await db.maintenance_records.findMany({
       where,
-      orderBy: [
-        { maintenance_date: 'desc' },
-        { id: 'desc' },
-      ],
+      orderBy: [{ maintenance_date: "desc" }, { id: "desc" }],
       include: {
         location: {
           select: { name: true },
@@ -478,16 +495,14 @@ router.get('/reports/maintenance', async (req, res) => {
       locationRow.totalCost += materialCost + laborCost;
     }
 
-    totals.totalCost =
-      totals.totalMaterialCost + totals.totalLaborCost;
+    totals.totalCost = totals.totalMaterialCost + totals.totalLaborCost;
 
     const byLocation = Array.from(byLocationMap.values()).sort(
       (a, b) =>
         b.totalCost - a.totalCost ||
-        String(a.name).localeCompare(String(b.name))
+        String(a.name).localeCompare(String(b.name)),
     );
 
-    
     return res.json({
       startDate: req.query.startDate || null,
       endDate: req.query.endDate || null,
@@ -504,6 +519,5 @@ router.get('/reports/maintenance', async (req, res) => {
     handleError(res, error);
   }
 });
-
 
 export default router;

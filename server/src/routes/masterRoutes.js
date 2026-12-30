@@ -78,6 +78,140 @@ const harvesterCountInclude = {
   },
 };
 
+ // =====================================================
+ // ESTATE LOCATIONS (LOKASI INDUK)
+ // =====================================================
+
+// GET semua lokasi induk
+router.get('/estate-locations', async (_req, res) => {
+  try {
+    const rows = await db.estate_locations.findMany({
+      orderBy: {
+        name: 'asc',
+      },
+      include: {
+        _count: {
+          select: {
+            locations: true,
+          },
+        },
+      },
+    });
+
+    res.json(
+      rows.map((row) => ({
+        id: row.id,
+        name: row.name,
+        created_at: row.created_at,
+        updated_at: row.updated_at,
+        block_count: row._count.locations,
+      }))
+    );
+  } catch (error) {
+    console.error('Get estate locations error:', error);
+    res.status(500).json({
+      message: 'Gagal mengambil data lokasi induk.',
+    });
+  }
+});
+
+// POST tambah lokasi induk
+router.post('/estate-locations', async (req, res) => {
+  const name = String(req.body.name ?? '').trim();
+
+  if (!name) {
+    return res.status(400).json({
+      message: 'Nama lokasi induk wajib diisi.',
+    });
+  }
+
+  try {
+    const row = await db.estate_locations.create({
+      data: { name },
+    });
+
+    res.status(201).json({
+      ...row,
+      block_count: 0,
+    });
+  } catch (error) {
+    if (error.code === 'P2002') {
+      return res.status(409).json({
+        message: 'Nama lokasi induk sudah digunakan.',
+      });
+    }
+
+    console.error('Create estate location error:', error);
+    res.status(500).json({
+      message: 'Gagal menambahkan lokasi induk.',
+    });
+  }
+});
+
+// PUT ubah nama lokasi induk
+router.put('/estate-locations/:id', async (req, res) => {
+  const id = parsePositiveId(req.params.id);
+  const name = String(req.body.name ?? '').trim();
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'ID lokasi induk tidak valid.',
+    });
+  }
+
+  if (!name) {
+    return res.status(400).json({
+      message: 'Nama lokasi induk wajib diisi.',
+    });
+  }
+
+  try {
+    const row = await db.estate_locations.update({
+      where: { id },
+      data: { name },
+    });
+
+    res.json(row);
+  } catch (error) {
+    if (error.code === 'P2002') {
+      return res.status(409).json({
+        message: 'Nama lokasi induk sudah digunakan.',
+      });
+    }
+
+    handlePrismaError(error, res);
+  }
+});
+
+// DELETE lokasi induk
+router.delete('/estate-locations/:id', async (req, res) => {
+  const id = parsePositiveId(req.params.id);
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'ID lokasi induk tidak valid.',
+    });
+  }
+
+  try {
+    await db.estate_locations.delete({
+      where: { id },
+    });
+
+    res.json({
+      message: 'Lokasi induk berhasil dihapus.',
+    });
+  } catch (error) {
+    if (error.code === 'P2003') {
+      return res.status(409).json({
+        message: 'Lokasi induk masih memiliki blok.',
+      });
+    }
+
+    handlePrismaError(error);
+  }
+});
+
 // =====================================================
 // LOCATIONS
 // =====================================================
@@ -86,12 +220,19 @@ const harvesterCountInclude = {
 router.get('/locations', async (_req, res) => {
   try {
     const rows = await db.locations.findMany({
-      orderBy: {
-        name: 'asc',
+  orderBy: {
+    name: 'asc',
+  },
+  include: {
+    ...locationCountInclude,
+    estate_location: {
+      select: {
+        id: true,
+        name: true,
       },
-      include: locationCountInclude,
-    });
-
+    },
+  },
+});
     res.json(
       rows.map((row) => {
         const { geojson, _count, ...rest } = row;

@@ -12,6 +12,7 @@ import MaintenanceFormPage from './pages/MaintenanceFormPage.jsx';
 import MaintenanceDetailPage from './pages/MaintenanceDetailPage.jsx';
 import MaintenanceReportPage from './pages/MaintenanceReportPage.jsx';
 import LocationDetailPage from './pages/LocationDetailPage.jsx';
+import HarvestCostRecapPage from './pages/HarvestCostRecapPage.jsx';
 import RecordModal from './components/records/RecordModal.jsx';
 import MasterModal from './components/masters/MasterModal.jsx';
 import IspoDocumentsPage from './pages/IspoDocumentsPage.jsx';
@@ -496,6 +497,9 @@ if (!user) {
                 onDelete={deleteMaintenance}
               />
             )}
+            {page === 'harvest-cost-recap' && (
+  <HarvestCostRecapPage />
+)}
 
             {page === 'maintenance-form' && (
               <MaintenanceFormPage

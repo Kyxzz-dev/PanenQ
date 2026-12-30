@@ -23,6 +23,11 @@ export * from './enums.ts';
  */
 export type locations = Prisma.locationsModel
 /**
+ * Model estate_locations
+ * 
+ */
+export type estate_locations = Prisma.estate_locationsModel
+/**
  * Model harvesters
  * 
  */
@@ -47,3 +52,13 @@ export type ispo_document_types = Prisma.ispo_document_typesModel
  * 
  */
 export type ispo_documents = Prisma.ispo_documentsModel
+/**
+ * Model harvest_cost_recaps
+ * 
+ */
+export type harvest_cost_recaps = Prisma.harvest_cost_recapsModel
+/**
+ * Model harvest_cost_recap_items
+ * 
+ */
+export type harvest_cost_recap_items = Prisma.harvest_cost_recap_itemsModel

@@ -2440,6 +2440,395 @@ tbody tr:hover {
   color: #991b1b;
 }
 
+/* Panel utama */
+.recap-create-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* Header */
+.recap-form-header {
+  margin-bottom: 0;
+}
+
+.recap-form-header h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.recap-form-header p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Form fields */
+.recap-form-fields {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 22px !important;
+  width: 100%;
+}
+
+.recap-field {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100%;
+}
+
+.recap-field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recap-field label span {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.recap-field input,
+.recap-field textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 16px 18px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.recap-field textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.recap-field textarea:focus {
+  outline: none;
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.recap-field input {
+  min-height: 46px;
+}
+
+/* Ringkasan pembayaran */
+.recap-total {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.recap-total > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  line-height: 1.5;
+}
+
+.recap-total span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.recap-total b {
+  font-size: 14px;
+}
+
+.recap-total .recap-net {
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.recap-net strong {
+  font-size: 19px;
+  font-weight: 750;
+}
+
+/* Tombol */
+.recap-create-panel .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+.recap-total {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px;
+  gap: 0;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.recap-total > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.recap-total > div:first-child {
+  padding-top: 0;
+}
+
+.recap-total > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.recap-total span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.recap-total b {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.recap-total .recap-net {
+  margin-top: 0;
+  padding-top: 18px;
+  border-top: none;
+}
+
+.recap-total .recap-net strong {
+  color: var(--primary);
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.table-input {
+  display: block;
+  width: 110px;
+  max-width: 110px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.table-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Header detail rekap */
+.recap-detail-heading {
+  margin-bottom: 22px;
+}
+
+.recap-detail-heading > div > .btn {
+  margin-bottom: 20px;
+}
+
+.recap-detail-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.recap-detail-title h2 {
+  margin: 6px 0;
+  font-size: 24px;
+}
+
+.recap-detail-title p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* Informasi rekap */
+.recap-detail-panel {
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.recap-detail-section-heading {
+  margin-bottom: 22px;
+}
+
+.recap-detail-section-heading h3 {
+  margin: 0 0 6px;
+}
+
+.recap-detail-section-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.recap-detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.recap-detail-info-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.recap-detail-info-grid span,
+.recap-detail-notes span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.recap-detail-info-grid strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.recap-detail-notes {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.recap-detail-notes p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Ringkasan pembayaran */
+.recap-detail-total {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 22px;
+  margin-top: 24px;
+}
+
+.recap-detail-total h3 {
+  margin: 0 0 12px;
+}
+
+.recap-detail-total > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.recap-detail-total span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.recap-detail-total .recap-detail-net {
+  border-bottom: none;
+  padding-bottom: 0;
+  padding-top: 18px;
+  font-size: 16px;
+}
+
+.recap-detail-net strong:last-child {
+  color: var(--primary);
+  font-size: 19px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .recap-detail-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .recap-detail-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recap-detail-panel,
+  .recap-detail-total {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .recap-detail-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recap-detail-total > div {
+    align-items: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .recap-create-panel {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .recap-total {
+    padding: 16px;
+  }
+
+  .recap-total > div {
+    align-items: flex-start;
+  }
+
+  .recap-create-panel .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .recap-create-panel .form-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* Item navigasi utama */
 
 .mobile-nav-item {

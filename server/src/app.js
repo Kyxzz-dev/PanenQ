@@ -10,7 +10,8 @@ import harvestRoutes from './routes/harvestRoutes.js';
 import maintenanceRoutes from './routes/maintenanceRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
 import ispoDocumentRoutes from "./routes/ispoDocumentRoutes.js";
-
+import harvestCostRoutes from './routes/harvestCostRoutes.js';
+import authMiddleware from './middleware/authMiddleware.js';
 
 const app = express();
 const port = Number(process.env.PORT || 4000);
@@ -52,7 +53,6 @@ app.get('/api/health', async (_req, res) => {
     res.json({
       status: 'ok',
       database: 'connected',
-      provider: 'postgresql',
     });
   } catch (error) {
     console.error('Database health check failed:', error);
@@ -64,6 +64,8 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+app.use('/api', authMiddleware);
+
 // =====================================================
 // API ROUTES
 // =====================================================
@@ -73,6 +75,7 @@ app.use('/api/harvest-records', harvestRoutes);
 app.use('/api/maintenance-records', maintenanceRoutes);
 app.use('/api', reportRoutes);
 app.use("/api/ispo-documents", ispoDocumentRoutes);
+app.use('/api/harvest-costs', harvestCostRoutes);
 
 // =====================================================
 // 404 HANDLER
